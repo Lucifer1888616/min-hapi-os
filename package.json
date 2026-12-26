@@ -1,0 +1,43 @@
+{
+  "name": "min-hapi-os",
+  "productName": "MIN-HAPI OS",
+  "version": "1.0.0",
+  "description": "MIN-HAPI OS: The Seventh Terminal. A desktop-simulator game of the Logos Commonwealth with a real web browser and the offline LogosNet.",
+  "author": {
+    "name": "Logos Commonwealth Computing Authority",
+    "email": "noreply@example.invalid"
+  },
+  "homepage": "https://example.invalid/min-hapi-os",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && node scripts/build-main.mjs",
+    "start": "npm run build && electron .",
+    "dev": "node scripts/dev.mjs",
+    "test": "vitest run",
+    "e2e": "node tests/e2e/run.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run e2e",
+    "dist": "npm run build && electron-builder --linux AppImage deb",
+    "licenses": "node scripts/licenses.mjs"
+  },
+  "devDependencies": {
+    "@ghostery/adblocker": "^2.20.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "chess.js": "^1.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright": "1.66",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

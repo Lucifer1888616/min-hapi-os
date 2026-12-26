@@ -1,0 +1,27 @@
+appId: org.logoscommonwealth.minhapios
+productName: MIN-HAPI OS
+executableName: min-hapi-os
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - package.json
+  - LICENSE-LORE.md
+  - THIRD_PARTY_LICENSES.txt
+asar: true
+npmRebuild: false
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+linux:
+  target: [AppImage, deb]
+  category: Game
+  icon: build/icon.png
+  synopsis: A desktop-simulator game of the Logos Commonwealth
+  description: MIN-HAPI OS, The Seventh Terminal. A fictional operating system with a real web browser and the offline LogosNet.
+  executableArgs: []
+artifactName: ${name}-${version}-${arch}.${ext}
+publish: null

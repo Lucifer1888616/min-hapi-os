@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { classifyInput, parseLogos } from '../../src/shared/logosnet/url';
+import { resolve, search, SITES } from '../../src/shared/logosnet/registry';
+import { parseInline, parseMarkup } from '../../src/shared/logosnet/markup';
+import { ARTICLES } from '../../src/shared/content/encyclopedia';
+
+const all = () => true;
+const none = () => false;
+
+describe('addresses', () => {
+  it('parses strictly', () => {
+    expect(parseLogos('logos://minhapi/arms')).toEqual({ host: 'minhapi', path: 'arms' });
+    for (const bad of ['logos://../x', 'logos://a b', 'http://minhapi', 'logos://minhapi/a?b', 'logos://minhapi/%2e%2e', 'logos://' + 'a'.repeat(300)]) expect(parseLogos(bad)).toBeNull();
+  });
+  it('lets only http, https and logos through', () => {
+    expect(classifyInput('example.com')).toEqual({ kind: 'web', url: 'https://example.com/' });
+    expect(classifyInput('localhost:8000/x').kind).toBe('web');
+    expect(classifyInput('what is emptiness').kind).toBe('search');
+    for (const bad of ['file:///etc/passwd', 'javascript:alert(1)', 'data:text/html,x', 'app://ui/index.html', 'chrome://gpu']) expect(classifyInput(bad).kind, bad).toBe('blocked');
+  });
+});
+
+describe('LogosNet', () => {
+  it('has the sixteen sites of the brief', () => {
+    expect(SITES.map((s) => s.host).sort()).toEqual(['616', 'agartha', 'archives', 'commonwealth', 'forum', 'games', 'hyperborea', 'mantid', 'market', 'mars', 'minhapi', 'monad', 'news', 'pleiades', 'radio', 'saturn']);
+  });
+  it('has no broken links', () => {
+    const texts: string[] = [];
+    for (const s of SITES) for (const p of Object.values(s.pages)) for (const b of p.blocks) {
+      if ('text' in b) texts.push(b.text);
+      if (b.t === 'list') texts.push(...b.items);
+      if (b.t === 'table') texts.push(...b.rows.flat());
+    }
+    const links = texts.flatMap((t) => parseInline(t)).filter((r) => r.href);
+    expect(links.length).toBeGreaterThan(30);
+    for (const l of links) expect(resolve(l.href!, all).ok, l.href).toBe(true);
+    // Anything that looks like a link but was not recognised would show as raw text.
+    for (const t of texts) expect(parseInline(t).map((r) => r.text).join('')).not.toContain('](');
+  });
+  it('gives every site an original home page with content', () => {
+    for (const s of SITES) expect(s.pages['']?.blocks.length, s.host).toBeGreaterThan(1);
+  });
+  it('locks and hides what should be locked and hidden', () => {
+    expect(resolve('logos://saturn', none)).toMatchObject({ ok: false, reason: 'locked' });
+    expect(resolve('logos://saturn', all).ok).toBe(true);
+    expect(resolve('logos://minhapi/nothing', all)).toMatchObject({ ok: false, reason: 'no-page' });
+    expect(resolve('logos://minhapi/constructor', all).ok).toBe(false);
+    expect(search('Khar Zul conditioned', none).some((h) => h.url.includes('saturn'))).toBe(false);
+    expect(search('supervision registry', all).some((h) => h.url.endsWith('/seventh'))).toBe(false);
+    expect(search('emptiness', none).length).toBeGreaterThan(0);
+  });
+  it('never turns citizen markup into HTML', () => {
+    expect(parseMarkup('# Hi\n<script>x</script>\n- a\n- b')).toEqual([{ t: 'h', text: 'Hi' }, { t: 'p', text: '<script>x</script>' }, { t: 'list', items: ['a', 'b'] }]);
+    expect(parseInline('[x](javascript:alert(1))').some((r) => r.href)).toBe(false);
+  });
+  it('covers every required encyclopedia topic with valid cross-references', () => {
+    const ids = new Set(ARTICLES.map((a) => a.id));
+    for (const id of ['arising', 'emptiness', 'regression', 'monad', 'logos', 'modal', 'impermanence', 'wars', 'empire', 'mantid', 'cube', 'commonwealth']) expect(ids.has(id), id).toBe(true);
+    for (const a of ARTICLES) for (const s of a.see) expect(ids.has(s), `${a.id} -> ${s}`).toBe(true);
+  });
+});
