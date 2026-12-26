@@ -142,6 +142,92 @@ export function RadioTuner() {
   );
 }
 
+function WaterClock() {
+  const [jars, setJars] = useState([0, 0]);
+  const solved = useStore((s) => s.game.facts.includes('solved:waterclock'));
+  const size = [5, 3];
+  const set2 = (next: number[]) => { setJars(next); if (next[0] === 4) { sfx('win'); know('solved:waterclock'); } };
+  const pour = (from: number) => { const to = 1 - from, n = Math.min(jars[from], size[to] - jars[to]); const next = [...jars]; next[from] -= n; next[to] += n; set2(next); };
+  return (
+    <div>
+      {jars.map((v, i) => (
+        <div key={i} className="row jar"><b>Jar of {size[i]}</b><span data-jar={size[i]}>{'💧'.repeat(v) || 'empty'} ({v})</span>
+          <button onClick={() => set2(jars.map((x, j) => (j === i ? size[i] : x)))}>Fill {size[i]}</button>
+          <button onClick={() => set2(jars.map((x, j) => (j === i ? 0 : x)))}>Empty {size[i]}</button>
+          <button onClick={() => pour(i)}>Pour {size[i]} into {size[1 - i]}</button></div>
+      ))}
+      <p className="ok" role="status">{jars[0] === 4 ? 'Four measures. The watch can be kept.' : solved ? 'You have measured it before.' : ''}</p>
+    </div>
+  );
+}
+
+const CASES: [string, string][] = [
+  ['A clerk who copied numbers for nine years and says she never asked what they counted.', 'She could have asked, and asking was dangerous. Both belong in the record.'],
+  ['A clerk who altered dates so that some prisoners were passed over, while filing the rest.', 'He saved some and filed others. Neither act cancels the other.'],
+  ['A supervisor who wrote the quotas and calls himself a clerk.', 'The title he chooses does not settle what he did.'],
+];
+const FINDINGS = ['Hear more witnesses', 'Responsible, with amends', 'Not responsible'];
+function Hearing() {
+  const [found, setFound] = useState<(string | null)[]>(CASES.map(() => null));
+  return (
+    <div>
+      {CASES.map(([text, note], i) => (
+        <div key={i} className="choice" data-case={i}><p>{text}</p><div className="row">{FINDINGS.map((f) => <button key={f} className={found[i] === f ? 'on' : ''} onClick={() => { const next = found.map((x, j) => (j === i ? f : x)); setFound(next); if (next.every(Boolean)) know('solved:hearing'); }}>{f}</button>)}</div>{found[i] && <small>{note}</small>}</div>
+      ))}
+      {found.every(Boolean) && <p className="ok">Recorded as practice. No finding here is the answer; a real hearing can be reopened.</p>}
+    </div>
+  );
+}
+
+const CLAIMS: [string, string][] = [
+  ['The relay log shows one character received: 7.', 'Seen'],
+  ['Something at the far end is probably still powered.', 'Inferred'],
+  ['My cousin says the ice is speaking prophecy.', 'Rumoured'],
+];
+function Claims() {
+  const [picks, setPicks] = useState<string[]>(CLAIMS.map(() => ''));
+  const right = picks.filter((v, i) => v === CLAIMS[i][1]).length;
+  return (
+    <div>
+      {CLAIMS.map(([line], i) => <label key={i} className="row">{line} <select aria-label={line} value={picks[i]} onChange={(e) => setPicks(picks.map((x, j) => (j === i ? e.target.value : x)))}><option value="">choose…</option><option>Seen</option><option>Inferred</option><option>Rumoured</option></select></label>)}
+      <p className="ok">{picks.every(Boolean) ? (right === CLAIMS.length ? 'All three told apart. You may write for the Dispatch.' : `${right} of ${CLAIMS.length}. Ask what stands behind each line.`) : ''}</p>
+    </div>
+  );
+}
+
+const CHAINS: Record<string, string[]> = {
+  'a cup': ['clay, a potter and a fire', 'the potter\'s teachers, food and breath', 'soil, rain and many lives', 'worlds that formed through earlier conditions', 'conditions older than any record'],
+  'a god': ['powers cultivated or conferred', 'those who cultivated them', 'the world in which they arose', 'makers of that world, who also arose', 'no first maker is found'],
+  'the Monad': ['a continuity of experiences', 'bodies, memory and relations', 'the language that names it a centre', 'other centres who speak that language', 'conditions, including the Logos, which is itself dependent'],
+};
+function Trace() {
+  const [thing, setThing] = useState('a cup');
+  const [n, setN] = useState(0);
+  return (
+    <div>
+      <div className="row">{Object.keys(CHAINS).map((t) => <button key={t} className={t === thing ? 'on' : ''} onClick={() => { setThing(t); setN(0); }}>{t}</button>)}</div>
+      <ol>{CHAINS[thing].slice(0, n).map((c) => <li key={c}>depends on {c}</li>)}</ol>
+      <button disabled={n >= CHAINS[thing].length} onClick={() => setN(n + 1)}>And what does that depend on?</button>
+      {n >= CHAINS[thing].length && <p className="ok">You stopped because the page ended, not because you reached something unconditioned.</p>}
+    </div>
+  );
+}
+
+const WORLDS: [string, string, string][] = [
+  ['Alcyone', 'Aurelion', 'Councils sit in the open. A visitor may attend, question and walk out.'],
+  ['Maia', 'Eirenath', 'Bring a question you have not solved. It is considered a better gift than an answer.'],
+  ['Electra', 'Aetherion', 'Every engine carries the name of someone allowed to switch it off.'],
+  ['Taygeta', 'Sylvaris', 'Walk slowly in the gardens; some of the people on the benches fought in the war.'],
+  ['Merope', 'Velarith', 'Pilots publish their errors along with their charts.'],
+  ['Celaeno', 'Mnemosyne', 'Archives lend copies and keep the list of what they have lost.'],
+  ['Asterope', 'Valorian', 'Cadets study how wars are avoided before how they are fought.'],
+];
+function Worlds() {
+  const [at, setAt] = useState(0);
+  const [system, world, custom] = WORLDS[at];
+  return <div><div className="row">{WORLDS.map((x, i) => <button key={x[0]} className={i === at ? 'on' : ''} onClick={() => setAt(i)}>{x[0]}</button>)}</div><h3>{world}, {system}</h3><p>{custom}</p></div>;
+}
+
 function Widget({ name, arg, go }: { name: string; arg?: string; go: Go }) {
   const game = useStore((s) => s.game);
   const social = useStore((s) => s.social);
@@ -151,6 +237,11 @@ function Widget({ name, arg, go }: { name: string; arg?: string; go: Go }) {
       <div><p>Should public archives stay open through the night cycle?</p><div className="row">{['Yes', 'No', 'Ask the archivists'].map((v) => <button key={v} onClick={() => { setSocial({ vote: v }); know('solved:petition'); }}>{v}</button>)}</div></div>
     );
     case 'market': return <MarketStalls />;
+    case 'waterclock': return <WaterClock />;
+    case 'hearing': return <Hearing />;
+    case 'claims': return <Claims />;
+    case 'trace': return <Trace />;
+    case 'worlds': return <Worlds />;
     case 'guestbook': return <Guestbook board={arg!} />;
     case 'offering': return <div><p className="lamps">{'🪔'.repeat(Math.min(21, social.lamps)) || 'No lamps yet.'}</p><button onClick={() => { setSocial({ lamps: getState().social.lamps + 1 }); know('solved:lamp'); sfx('pick'); }}>Light a lamp</button></div>;
     case 'cipher': return game.facts.includes('solved:ledger') ? <p className="ok">SEVENTH ARM. The ledger's seed list is now in your Explorer archives.</p>
@@ -216,7 +307,7 @@ export function LogosPage({ url, go }: { url: string; go: Go }) {
     );
   }
   const { site, page, path } = res;
-  const nav = Object.entries(site.pages).filter(([, p]) => !p.hidden).slice(0, 8);
+  const nav = Object.entries(site.pages).filter(([, p]) => !p.hidden);
   return (
     <div className={`site skin-${site.skin}`} data-site={site.host}>
       <header>

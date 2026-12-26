@@ -31,6 +31,11 @@ export const archives: Site = {
       h('Put the ages in order'), p('Archivists in training arrange the ages from oldest to newest. The [catalogue](logos://archives/ancient) has what you need.'),
       widget('chronology'),
     ] },
+    people: { title: 'Persons of the war', blocks: [
+      h('Persons of the war'),
+      table(['Name', 'Known for'], ['Aelion Vaelor', 'Commander of Seraph Wing; later withdrew to the gardens of Taygeta'], ['Seraya Elanthir', 'Relational physicist of Maia; reconstructed the Forbidden Equation'], ['Kaelen Astravar', 'Teacher of the Radiant Path; held restraint above force'], ['AION-7', 'Saturnian archivist that turned against the Dominion'], ['The Pale Architect', 'A Mantid who took part, then opposed, and said both'], ['Vex-19', 'Synthetic engineer of the Broken Star']),
+      p('No list of persons is a list of heroes. Characters arise through conditions, and change.'),
+    ] },
   },
 };
 
@@ -55,6 +60,14 @@ export const mars: Site = {
       q('They taught us that the Cube has six faces and that the six are all. A cube has six faces. It also has an inside, and someone outside who is looking.', 'retelling for this archive'),
       p('The protocol that once let an outsider question the administrator was called Yaldara. The custodians wrote its name on the underside of a ledger, where priests did not look: the word that opens the Saturnian record is YALDARA.'),
     ] },
+    hearing: { title: 'The clerks\' hearing', blocks: [
+      h('A practice hearing'), p('Scholars train on composite cases, written for study. None is a real person. Decide what each finding should be.'), widget('hearing'),
+    ] },
+    nharzetha: { title: 'Nhar\'Zetha', blocks: [
+      h('Nhar\'Zetha'),
+      p('Priestess, engineer, archivist and philosopher. As a custodian of the restricted archives beneath Olympus Mons she found that imperial doctrine contradicted the technological origin of the Cube. She recovered fragments of the Yaldara Protocol, joined Sethrak and took part in restoring the Seventh Interface during the final siege.'),
+      p('Her works include The Testament of the Seventh Face and The Forbidden Archives of Mars.'),
+    ] },
   },
 };
 
@@ -77,6 +90,11 @@ export const saturn: Site = {
     catechism: { title: 'The catechism', blocks: [
       h('Examine the catechism'), p('Mark every line that claims an authority which cannot be questioned. Leave the others unmarked.'),
       widget('catechism'),
+    ] },
+    thrones: { title: 'The Seven Thrones', blocks: [
+      h('The Seven Computational Thrones'),
+      p('Formed about 910 million years before the war, to divide the Dominion\'s administration. The Sixth, KRITON, began as arbitration between machines and grew into enforcement. The Seventh lost its recognised place in the Great Archival Discontinuity.'),
+      p('An arbiter nobody can appeal is no longer arbitrating. See [what was removed](logos://archives/discontinuity).'),
     ] },
   },
 };
@@ -103,6 +121,11 @@ export const mantid: Site = {
       p('Some claim the Architects made the whole multiverse. The record shows they made many places within it. The difference is the whole matter.'),
       widget('revelation'),
     ] },
+    collectives: { title: 'The collectives', blocks: [
+      h('Not one people with one mind'),
+      table(['Collective', 'Position'], ['Continuity Research Collective', 'Ran experiential research; its senior administrator was Xyrrh\'Ka'], ['Relational Ethics Collective', 'Opposed later exploitation; the Pale Architect belongs to it']),
+      p('After the war the Pale Architect returned to the surviving collectives to help with disclosure and reform.'),
+    ] },
   },
 };
 
@@ -119,5 +142,12 @@ export const monad: Site = {
     arising: { title: 'Dependent origination', blocks: [ h('Dependent origination'), p('Everything conditioned arises through causes and relationships: people, gods, machines, worlds, kingdoms, the Monad and the Logos themselves.'), h('Emptiness is not nothingness'), p('Empty means without independent inherent existence. Experience, responsibility, compassion and liberation remain meaningful.') ] },
     regression: { title: 'Divine regression', blocks: [ h('Anātmanic divine regression'), p('Gods and creators may themselves arise through preceding or interdependent conditions, with no first creator required. The chain need not end.'), p('Anātmanic: neither gods nor people have a permanent, independent self. This does not deny gods. It denies that divinity implies unconditioned existence.') ] },
     sovereignty: { title: 'Seven Principles of Sovereignty', blocks: [ h('Seven Principles of Sovereignty'), ul('Intellectual independence', 'Experiential discernment', 'Freedom of conscience', 'Embodied autonomy', 'Freedom from imposed identity', 'Reciprocal responsibility', 'Epistemological humility'), p('These are not the seven principles of the [Goddess\'s arms](logos://minhapi/arms). Two lists, kept apart.') ] },
+    trace: { title: 'Trace the conditions', blocks: [
+      h('Trace the conditions'), p('Choose a thing and keep asking what it depends on. See whether you reach something that depends on nothing.'), widget('trace'),
+    ] },
+    middle: { title: 'The Middle Way', blocks: [
+      h('The Middle Way'), p('The contemplative tradition rejects the false opposition of eternalism and nihilism. Experience need not possess an eternal substance to be experienced, and to matter.'),
+      p('The Way of the Logos is studied beside other schools; they are complementary and students often follow several.'),
+    ] },
   },
 };

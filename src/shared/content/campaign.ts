@@ -33,7 +33,7 @@ export const CHAPTERS: Chapter[] = [
     o('c4-ping', 'Ping the deep relay', 'cmd:ping-deep', 'Logos Terminal: ping agartha.deep'),
     o('c4-connect', 'Connect to the deep relay', 'agartha-connected', 'Logos Terminal: connect agartha.deep'),
     o('c4-relay', 'Read the held mail', 'visit:logos://agartha/relay', 'logos://agartha/relay'),
-  ], optional: [o('x-616', 'Visit the 616 common room', 'visit:logos://616', 'logos://616')] },
+  ], optional: [o('x-616', 'Visit the 616 common room', 'visit:logos://616', 'logos://616'), o('x-clock', 'Measure the night watch', 'solved:waterclock', 'logos://agartha/waterclock')] },
   { n: 5, title: 'Archives of the Galactic War', summary: 'Who removed the seventh entry?', reward: 200, objectives: [
     o('c5-war', 'Read the war record', 'visit:logos://archives/war', 'logos://archives/war'),
     o('c5-disc', 'Read about the Great Archival Discontinuity', 'visit:logos://archives/discontinuity', 'logos://archives/discontinuity'),
@@ -42,7 +42,7 @@ export const CHAPTERS: Chapter[] = [
   { n: 6, title: 'The Martian Schism', summary: 'A protocol hidden under a ledger.', reward: 200, objectives: [
     o('c6-testament', 'Read the testament of Nhar\'Zetha', 'visit:logos://mars/testament', 'logos://mars/testament'),
     o('c6-sethrak', 'Answer Sethrak about the temple clerks', 'answered:sethrak1', 'HapiMail.'),
-  ], optional: [o('x-oceans', 'Remember the oceans', 'visit:logos://mars/oceans', 'logos://mars/oceans')] },
+  ], optional: [o('x-oceans', 'Remember the oceans', 'visit:logos://mars/oceans', 'logos://mars/oceans'), o('x-hearing', 'Sit a practice hearing', 'solved:hearing', 'logos://mars/hearing')] },
   { n: 7, title: 'The Voice of AION-7', summary: 'An archivist that found altered records.', reward: 250, objectives: [
     o('c7-aion', 'Answer AION-7 in Messenger', 'answered:aion1', 'Open Messenger.'),
     o('c7-verify', 'Find the altered line in AION\'s log', 'solved:tamper', 'Terminal: cat /net/aion7.log, then: verify aion7.log'),

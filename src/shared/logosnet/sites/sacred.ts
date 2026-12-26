@@ -43,6 +43,13 @@ export const minhapi: Site = {
       p('Seven times I saw a door with a green lamp over it. Six doors were numbered. The seventh bore no number, only a saying: "What supervises the supervisor?"'),
       p('I do not know whether the goddess showed me this, or an old machine, or my own long reading. All three arise from conditions. Test it.'),
     ] },
+    questions: { title: 'Questions asked at the door', blocks: [
+      h('Questions asked at the door'),
+      h('Must I believe to come in?'), p('No. Sit, look, leave.'),
+      h('Is the image her?'), p('It is a way of turning toward her. No manifestation is the whole of her.'),
+      h('Why seven arms and not six with a ruler?'), p('Because the seventh, Liberation, does not govern the others. It reaches outward like the rest.'),
+      h('What if a keeper tells me she demands something of me?'), p('Ask by what they know it. Discernment is one of her arms.'),
+    ] },
   },
 };
 
@@ -71,6 +78,11 @@ export const hyperborea: Site = {
       p('Turn each letter seven places back. Z becomes S.'),
       widget('cipher', 'ledger'),
     ] },
+    stars: { title: 'Winter star tables', blocks: [
+      h('Winter star tables'), p('The northern keepers mark the long night by the Seven Stars, seen low over the ice.'),
+      table(['Star', 'Northern custom when it clears the ridge'], ['Alcyone', 'Councils are called'], ['Maia', 'Children begin their letters'], ['Electra', 'Tools are mended'], ['Taygeta', 'Seed is counted'], ['Merope', 'Travellers are expected'], ['Celaeno', 'The ledgers are copied'], ['Asterope', 'The watch is renewed']),
+      p('Compare the [seven founding systems](logos://pleiades).'),
+    ] },
   },
 };
 
@@ -95,6 +107,15 @@ export const agartha: Site = {
       q('The Seventh Throne was not destroyed. It was struck from the registry. A thing struck from a registry can be restored by anyone who can prove it was there. Seek the war records.', 'unsigned'),
       p('Continue at the [Galactic Archives](logos://archives).'),
     ] },
+    waterclock: { title: 'The water clock', blocks: [
+      h('The water clock of Lamp Ford'), p('Apprentices are given a jar of five measures, a jar of three and a running spring. The night watch is four measures long. Show that you can measure it.'),
+      widget('waterclock'),
+    ] },
+    stillwater: { title: 'Stillwater', blocks: [
+      h('The contemplative houses of Stillwater'),
+      p('Each house has a door that opens from inside. Guests may stay a night or a lifetime; the keepers ask each season whether they still wish to, and record the answer in the guest\'s own words.'),
+      q('A retreat you cannot leave is a prison with good manners.', 'house saying'),
+    ] },
   },
 };
 
@@ -115,6 +136,14 @@ export const pleiades: Site = {
       ul('8,000,000 years before the war: the First Pleiadian Commonwealth', '7,400,000: the Council of Seven Stars', '6,200,000: first diplomatic contact with Mars', '5,100,000: the Order of the Radiant Path', '4,300,000: the Defense Fleet'),
       p('Then came the war with the Kharzathi Empire. See the [war records](logos://archives/war).'),
     ] },
+    worlds: { title: 'Visit a world', blocks: [
+      h('Visit a world'), p('Each commonwealth keeps its own customs. Choose a system to read what travellers are told.'), widget('worlds'),
+    ] },
+    defence: { title: 'The Radiant Path', blocks: [
+      h('The Order of the Radiant Path'),
+      p('Founded about 5.1 million years before the war, the Order joins contemplative education, inquiry, physical discipline and protective service. Its members are not held superior to other citizens: training brings responsibilities, not divine privileges.'),
+      h('On defensive force'), ul('Protect individuals and communities from unjust aggression.', 'Prefer peaceful solutions where they are reasonably available.', 'Keep the response proportionate to the threat.'),
+    ] },
   },
 };
 
@@ -130,6 +159,10 @@ export const brotherhood: Site = {
     ] },
     week: { title: 'This week', blocks: [
       h('This week'), table(['Day', 'Gathering'], ['First', 'Lamp and silence'], ['Third', 'Reading circle: the Sevenfold Principles'], ['Fifth', 'Mending night: bring a broken thing'], ['Seventh', 'Open table']),
+    ] },
+    mending: { title: 'Mending night', blocks: [
+      h('Mending night'), p('Bring a broken thing. Someone will help, or will sit with you while it stays broken.'),
+      table(['Brought', 'Outcome'], ['A lamp from Obol', 'Mended; the crack is now a seam of gold'], ['A radio', 'Tamsin is still swearing at it'], ['A friendship', 'Not mended tonight. Soup was had.']),
     ] },
   },
 };

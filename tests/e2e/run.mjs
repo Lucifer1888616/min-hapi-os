@@ -176,6 +176,19 @@ try {
     await go('logos://games'); await page.getByRole('button', { name: /Download "The Cistern/ }).click();
   });
 
+  await step('every LogosNet page and interactive piece', async () => {
+    const pages = ['commonwealth/membership', 'news/letters', 'news/taygeta', 'forum/worlds', 'radio', 'minhapi/questions', 'hyperborea/stars', 'agartha/stillwater', 'pleiades/defence', '616/mending', 'mars/nharzetha', 'archives/people', 'saturn/thrones', 'mantid/collectives', 'monad/middle'];
+    for (const p of pages) { await go(`logos://${p}`); await see(`[data-site="${p.split('/')[0]}"] main h2`); }
+    await go('logos://agartha/waterclock');
+    for (const b of ['Fill 5', 'Pour 5 into 3', 'Empty 3', 'Pour 5 into 3', 'Fill 5', 'Pour 5 into 3']) await page.getByRole('button', { name: b, exact: true }).click();
+    await text('Four measures');
+    await go('logos://mars/hearing'); for (let i = 0; i < 3; i++) await page.click(`[data-case="${i}"] button:has-text("Hear more witnesses")`); await text('Recorded as practice');
+    await go('logos://news/claims'); const boxes = page.locator('.site select'); for (const [i, v] of ['Seen', 'Inferred', 'Rumoured'].entries()) await boxes.nth(i).selectOption(v); await text('All three told apart');
+    await go('logos://monad/trace'); for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'And what does that depend on?' }).click(); await text('not because you reached');
+    await go('logos://pleiades/worlds'); await page.getByRole('button', { name: 'Maia', exact: true }).click(); await text('Eirenath');
+    await go('logos://market'); await page.locator('[data-item="ga-ledger"] button').click(); await text('Owned');
+  });
+
   await step('real browsing in an isolated view', async () => {
     await go(base);
     await until(async () => (await views()).some((v) => v.visible && v.url.startsWith(base) && v.bounds.width > 300), 'visible web view');
@@ -299,6 +312,8 @@ try {
     await page.click('[data-game="tactics"]'); await page.click('[data-tile="2,7"]'); await page.click('[data-tile="2,5"]'); await page.click('[data-tile="2,5"]'); await shot('game-tactics'); await page.getByRole('button', { name: 'End turn' }).click(); await page.getByRole('button', { name: '◀ Cabinets' }).click();
     await page.click('[data-game="solitaire"]'); await page.click('[aria-label="Draw"]'); await shot('game-solitaire'); await page.getByRole('button', { name: '◀ Cabinets' }).click();
     await page.click('[data-game="cistern"]'); for (const c of ['Go down', 'Enter the workroom', 'Take the key', 'Open the notched door', 'Turn the wheel for everyone']) await page.getByRole('button', { name: c }).click();
+    await page.getByRole('button', { name: '◀ Cabinets' }).click();
+    await page.click('[data-game="ledger"]'); for (const c of ['Read the order', 'Make a copy first', 'Look up who may review this', 'Bring them your copy']) await page.getByRole('button', { name: c }).click(); await text('can be examined');
     await close('arcade');
   });
   await step('contemplation mode', async () => {

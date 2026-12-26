@@ -35,6 +35,12 @@ export const commonwealth: Site = {
       p('The record awaits your decision. It can be made only once in this history, though no history is the last.'),
       widget('ending'),
     ] },
+    membership: { title: 'Joining and leaving', blocks: [
+      h('Joining and leaving'),
+      p('To join, say so. To leave, say so. No office may hold your records as a price of going: a copy is yours to take, and the Commonwealth keeps only what concerns others.'),
+      h('Disagreement'), p('A citizen may refuse a public rite, decline a title and publish against a council. None of these forfeits shelter or a hearing. See the [Seven Principles of Sovereignty](logos://monad/sovereignty).'),
+      h('When a council errs'), ul('Say what happened, apart from what you suspect.', 'Name who may check it.', 'Ask for review by someone who did not decide it.', 'Keep the record, including your own mistakes.'),
+    ] },
   },
 };
 
@@ -59,6 +65,19 @@ export const news: Site = {
     correction: { title: 'Correction', blocks: [
       h('Correction'), p('Yesterday we gave the founding of the First Pleiadian Commonwealth as seven million years before the war. The archive gives eight million. We regret the error.'),
     ] },
+    letters: { title: 'Letters', blocks: [
+      h('Letters from readers'),
+      q('Your relay story said "has answered". It emitted a signal. I fix these things; please know the difference.', 'T. Okoro, Agartha'),
+      q('We stand corrected, and have kept the original so readers can see what we changed.', 'the Dispatch'),
+      p('Before you write, try our [exercise in careful reading](logos://news/claims).'), widget('guestbook', 'letters'),
+    ] },
+    claims: { title: 'Seen or said?', blocks: [
+      h('Seen, inferred or rumoured?'), p('Sort each line by what stands behind it. A good dispatch tells the three apart.'), widget('claims'),
+    ] },
+    taygeta: { title: 'From Sylvaris', blocks: [
+      h('From the gardens of Sylvaris'),
+      p('Veterans of the war tend terraces beside people who never saw a ship fire. Commander Aelion Vaelor spent later years in these gardens, and visitors still ask which bench. The gardeners answer that all of them are for sitting.'),
+    ] },
   },
 };
 
@@ -79,7 +98,7 @@ export const forum: Site = {
   pages: {
     '': { title: 'Boards', blocks: [
       h('Boards'),
-      table(['Board', 'Latest'], ['[Philosophy](logos://forum/philosophy)', 'Is emptiness a thing?'], ['[Trade and craft](logos://forum/trade)', 'Obol: crystal lamps, honestly priced'], ['[Lost networks](logos://forum/lost)', 'Has anyone else pinged the ice relay?']),
+      table(['Board', 'Latest'], ['[Philosophy](logos://forum/philosophy)', 'Is emptiness a thing?'], ['[Trade and craft](logos://forum/trade)', 'Obol: crystal lamps, honestly priced'], ['[Lost networks](logos://forum/lost)', 'Has anyone else pinged the ice relay?'], ['[Worlds](logos://forum/worlds)', 'Possible roofs, actual rain']),
     ] },
     philosophy: { title: 'Philosophy board', blocks: [
       h('Is emptiness a thing?'),
@@ -98,6 +117,13 @@ export const forum: Site = {
       q('Agartha still routes old traffic. The deep relay needs a ping before it will let you connect: ping agartha.deep from your terminal.', 'tamsin_relay'),
       widget('guestbook', 'lost'),
     ] },
+    worlds: { title: 'Worlds and possibility', blocks: [
+      h('Are possible worlds as real as this one?'),
+      q('If "actual" only means "here", then somewhere I finished repairing my roof.', 'brannoc_hale'),
+      q('Somewhere is doing a lot of work. Thinking a world is not yet finding one.', 'footnote_nefret'),
+      q('Either way, the roof here is still yours.', 'obol'),
+      widget('guestbook', 'worlds'),
+    ] },
   },
 };
 
@@ -105,7 +131,7 @@ export const radio: Site = {
   host: 'radio', name: 'Galactic Radio', motto: 'Seven stars, four stations.', skin: 'radio', icon: '📻',
   pages: { '': { title: 'Tuner', blocks: [
     h('Tune in'), p('All music is synthesised on your own terminal; nothing is streamed. The same stations play in HapiPlayer.'),
-    widget('radio'),
+    widget('radio'), h('Requests and greetings'), widget('guestbook', 'radio'),
   ] } },
 };
 

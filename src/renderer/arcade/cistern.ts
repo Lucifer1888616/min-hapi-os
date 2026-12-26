@@ -9,3 +9,12 @@ export const ROOMS: Record<string, Room> = {
   warden: { text: 'One house has a fountain. The warden calls this order. You can hear the queue outside.', choices: [{ label: 'Think again', to: 'valve' }] },
   good: { text: 'Water runs. You hang the key back where anyone can take it.', choices: [{ label: 'Play again', to: 'stair' }], end: true },
 };
+
+/** "The Night Ledger": sold in the Commonwealth Market. */
+export const LEDGER_ROOMS: Record<string, Room> = {
+  stair: { text: 'You are the night copyist at a Celaeno archive. A sealed order arrives: strike one entry from the register before morning.', choices: [{ label: 'Read the order', to: 'order' }] },
+  order: { text: 'The order names an entry and gives no reason. The signature is in order. The register is open on the desk.', choices: [{ label: 'Strike the entry', to: 'struck' }, { label: 'Look up who may review this', to: 'review' }, { label: 'Make a copy first', to: 'order', give: 'copy' }] },
+  struck: { text: 'The line is gone. By morning nobody remembers there was a question. You do.', choices: [{ label: 'Go back to the desk', to: 'order' }] },
+  review: { text: 'The rules say a second office may review any striking, if someone brings it the entry.', choices: [{ label: 'Bring them your copy', to: 'good', need: 'copy' }, { label: 'Return to the desk', to: 'order' }] },
+  good: { text: 'The second office stays the order until a reason is given. It may yet be a good reason. Now it can be examined.', choices: [{ label: 'Play again', to: 'stair' }], end: true },
+};
