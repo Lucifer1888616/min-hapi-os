@@ -67,9 +67,9 @@ describe('the books in full', () => {
   const dir = 'src/renderer/public/books';
   const index = JSON.parse(readFileSync(`${dir}/index.json`, 'utf8')) as { id: string; sections: number; words: number }[];
   const books = index.map((b) => JSON.parse(readFileSync(`${dir}/${b.id}.json`, 'utf8')) as BookFile);
-  it('holds all eighty-seven volumes, with their images', () => {
-    expect(books).toHaveLength(87);
-    expect(index.reduce((n, b) => n + b.words, 0)).toBeGreaterThan(3_900_000);
+  it('holds all one hundred and three volumes, with their images', () => {
+    expect(books).toHaveLength(103);
+    expect(index.reduce((n, b) => n + b.words, 0)).toBeGreaterThan(4_600_000);
     for (const [i, b] of books.entries()) {
       expect(b.sections.length, b.id).toBe(index[i].sections);
       for (const s of b.sections) for (const block of s.blocks) if (block[0] === 'img') expect(existsSync(`${dir}/${block[1]}`), block[1]).toBe(true);

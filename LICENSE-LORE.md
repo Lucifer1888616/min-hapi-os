@@ -20,8 +20,11 @@ Idealism* (2 volumes), *The Reedian National Anarchism Manifesto* and *The Sapph
 *Independent Grace Baptist Universalism* (3 volumes), *The Christian Tree of Grace* (2 volumes), *The Manifesto of
 Liberal National Syndicalism* (3 volumes), *The Seven Heavens of the Victorious Logos* (2 volumes), *Against the
 Gnostics* (2 volumes), *When the Gods Spoke*, *The Book of Imperturbable Suchness* (2 parts), *The Disease of Existence*
-(4 parts), *The Martiavyūha Sūtra* (Part 1), *The Tiamatic Prison and the Pleroma*, *The Unshaken Sutra*, *The Way of
-Adamantine Faith* (5 volumes) and *The World That Was Not One*. They are licensed under the
+(4 parts), *The Martiavyūha Sūtra* (2 parts), *The Tiamatic Prison and the Pleroma*, *The Unshaken Sutra*, *The Way of
+Adamantine Faith* (5 volumes), *The World That Was Not One*, *Spiritually Transgender*, *St. Gregory of Nyssa and
+Scripture on the Evils of Slave-Owning*, *The Adulting LARP* (4 volumes), *The Androgynous Spirit* (3 volumes),
+*The Demiurge Was Never Elsewhere* (3 parts), *The Disappointing Truth*, *The False Prophet and the Fragmented
+Revelation*, *The Goloka Transformation Sūtra* and *The Gospel According to the Blessed Buddha*. They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.
@@ -33,7 +36,7 @@ The full text and illustrations of these books are included, unchanged apart fro
 `src/renderer/public/books/` under the same licence. Passages they quote from other works remain
 those works' own.
 
-**Exception:** Part 2 of *The Martiavyūha Sūtra* carries no licence statement of its own. It is included at the
-author's request, © The Logos / Moshe Reed, until the author says how it is licensed.
+Part 2 of *The Martiavyūha Sūtra* carries no licence page of its own; the author has stated that it is
+licensed under CC BY-SA 4.0.
 
 This licence covers the books and the fiction. It does not licence the program code.
