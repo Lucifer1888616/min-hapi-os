@@ -27,7 +27,7 @@ export const CHAPTERS: Chapter[] = [
     o('c3-temple', 'Visit the Temple of Min-Hapi on the LogosNet', 'visit:logos://minhapi', 'logos://minhapi'),
     o('c3-breathe', 'Complete the Sevenfold Breath in the Temple application', 'solved:breath', 'Open Min-Hapi Temple, Contemplation tab, and finish all seven breaths.'),
     o('c3-reed', 'Answer Moshe Reed', 'answered:reed1', 'Reply to his letter in HapiMail.'),
-  ], optional: [o('x-planet', 'See one sign from three Personal Planets', 'solved:planet', 'logos://monad/planet'), o('x-lamp', 'Offer a lamp', 'solved:lamp', 'logos://minhapi/offering')] },
+  ], optional: [o('x-planet', 'See one sign from three Personal Planets', 'solved:planet', 'logos://monad/planet'), o('x-lamp', 'Offer a lamp', 'solved:lamp', 'logos://minhapi/offering'), o('x-koan', 'Sit with a koan in the Temple', 'solved:koan', 'Min-Hapi Temple, Koans tab.')] },
   { n: 4, title: 'The Forgotten Agarthan Network', summary: 'An old relay answers only if you knock.', reward: 200, objectives: [
     o('c4-tamsin', 'Speak with Tamsin in Commonwealth Messenger', 'answered:tamsin1', 'Open Messenger and reply to Tamsin.'),
     o('c4-ping', 'Ping the deep relay', 'cmd:ping-deep', 'Logos Terminal: ping agartha.deep'),
@@ -66,7 +66,7 @@ export const CHAPTERS: Chapter[] = [
     o('c11-regression', 'Study Anātmanic Divine Regression', 'read:regression', 'Monad Encyclopedia.'),
     o('c11-sean', 'Counsel Master Sean', 'answered:sean1', 'HapiMail.'),
     o('c11-mount', 'Mount the Seventh Terminal', 'cmd:mount-seventh', 'Terminal: mount seventh'),
-  ], optional: [o('x-middle', 'Practise the Middle Way', 'solved:middleway', 'logos://monad/practice')] },
+  ], optional: [o('x-middle', 'Practise the Middle Way', 'solved:middleway', 'logos://monad/practice'), o('x-hands', 'Take all seven hands of the Green Lotus', 'solved:sevenhands', 'Min-Hapi Temple, Seven Hands tab.')] },
   { n: 12, title: 'The Impermanent Commonwealth', summary: 'What should be done with a supervisor\'s chair?', reward: 500, objectives: [
     o('c12-decide', 'Decide the fate of the Seventh Terminal', 'ending', 'logos://commonwealth/seventh'),
   ] },

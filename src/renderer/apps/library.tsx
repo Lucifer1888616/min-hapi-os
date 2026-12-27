@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ARTICLES, articleById } from '../../shared/content/encyclopedia';
+import { ARTICLES, articleById, READING } from '../../shared/content/encyclopedia';
+import { BOOKS } from '../../shared/content/library';
+import { volumesOf } from '../../shared/content/shelves';
+import { PASSAGES } from '../../shared/content/study';
 import { EVENTS, ROUTES, SYSTEMS } from '../../shared/content/starmap';
 import { SEVEN_BREATHS, TEXTS } from '../../shared/content/temple';
 import { has } from '../../shared/game/engine';
@@ -8,6 +11,7 @@ import { MinHapi } from '../art/MinHapi';
 import { playMusic, sfx, stopMusic } from '../audio/sound';
 import { know, useStore } from '../store';
 import { launch, type AppProps } from './registry';
+import { Koans, Passage, SevenHands } from './study';
 
 function Breath() {
   const [step, setStep] = useState(-1);
@@ -25,19 +29,24 @@ function Breath() {
   );
 }
 
-const TEMPLE_TABS = ['Sanctuary', 'Hymns and texts', 'Contemplation', 'Teachings'] as const;
+const TEMPLE_TABS = ['Sanctuary', 'Hymns and texts', 'Seven Hands', 'Koans', 'Contemplation', 'Teachings'] as const;
 export function Temple(_: AppProps) {
   const [tab, setTab] = useState<(typeof TEMPLE_TABS)[number]>('Sanctuary');
   const [text, setText] = useState(TEXTS[0].id);
   const [chant, setChant] = useState(false);
   useEffect(() => () => stopMusic(), []);
-  const t = TEXTS.find((x) => x.id === text)!;
+  const passage = PASSAGES.find((x) => x.id === text);
+  const t = TEXTS.find((x) => x.id === text) ?? TEXTS[0];
   return (
     <div className="temple">
       <nav className="subtabs">{TEMPLE_TABS.map((x) => <button key={x} className={tab === x ? 'on' : ''} onClick={() => setTab(x)}>{x}</button>)}
         <button className={chant ? 'on' : ''} onClick={() => { if (chant) stopMusic(); else playMusic('temple'); setChant(!chant); }}>{chant ? '■ Silence' : '♫ Temple music'}</button></nav>
       {tab === 'Sanctuary' && <div className="sanctuary"><Scene name="temple" className="wallpaper" /><div className="goddess"><MinHapi size={260} /></div><p>Min-Hapi: regeneration, abundance, reconciliation of opposites, wisdom, spiritual autonomy, liberation from ignorance. Devotion here is voluntary.</p></div>}
-      {tab === 'Hymns and texts' && <div className="split"><ul className="list">{TEXTS.map((x) => <li key={x.id}><button className={x.id === text ? 'on' : ''} onClick={() => setText(x.id)}><b>{x.title}</b><span>{x.kind}</span></button></li>)}</ul><article className="reader"><h3>{t.title}</h3><p className="letter">{t.body}</p><small>{t.note}</small></article></div>}
+      {tab === 'Hymns and texts' && <div className="split"><ul className="list">{TEXTS.map((x) => <li key={x.id}><button className={x.id === text ? 'on' : ''} onClick={() => setText(x.id)}><b>{x.title}</b><span>{x.kind}</span></button></li>)}
+        <li><h4>From the books</h4></li>{PASSAGES.map((x) => <li key={x.id}><button data-text={x.id} className={x.id === text ? 'on' : ''} onClick={() => setText(x.id)}><b>{x.title}</b><span>Scripture</span></button></li>)}</ul>
+        {passage ? <Passage key={passage.id} passage={passage} /> : <article className="reader"><h3>{t.title}</h3><p className="letter">{t.body}</p><small>{t.note}</small></article>}</div>}
+      {tab === 'Seven Hands' && <SevenHands />}
+      {tab === 'Koans' && <Koans />}
       {tab === 'Contemplation' && <Breath />}
       {tab === 'Teachings' && <div className="pad scroll">
         <h3>Two ways of honouring her</h3><p><b>Theistic:</b> she is a real being with her own experience and compassion, to whom one may relate. <b>Apophatic:</b> her nature cannot be exhausted by words. Neither is imposed.</p>
@@ -70,6 +79,7 @@ export function Encyclopedia({ arg, argSeq }: AppProps) {
           <h3>{article.title}</h3>
           {article.body.map((p, i) => <p key={i}>{p}</p>)}
           <p>See also: {article.see.map((s) => <button key={s} className="linkish" onClick={() => setId(s)}>{articleById(s)!.title}</button>)}</p>
+          {READING[article.id] && <p>Read in the Library: {READING[article.id].map((b) => <button key={b} className="linkish" data-read-more={b} onClick={() => launch('reader', volumesOf(b)[0])}>{BOOKS.find((x) => x.id === b)!.title}</button>)}</p>}
           <small>{article.source ? `Draws on ${article.source}, by The Logos / Moshe Reed (CC BY-SA 4.0).` : 'Wider or new canon; not taken from the books.'}</small>
         </>}
       </article>

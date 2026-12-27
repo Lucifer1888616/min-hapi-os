@@ -33,4 +33,23 @@ ARTICLES.push(
 
 ARTICLES.push(...FRAMEWORK_ARTICLES);
 
+/** Books in the Library that go further into an article. These are suggestions, not the article's source. */
+export const READING: Record<string, string[]> = {
+  minhapi: ['onekrishna', 'ecstatica', 'unboundless', 'minhapiism'],
+  arising: ['middle', 'truth', 'difference'],
+  emptiness: ['middle', 'unshaken', 'mirror'],
+  regression: ['regression', 'brahma', 'throne'],
+  monad: ['karmic', 'eternal'],
+  logos: ['logosgospel', 'catholicity'],
+  wars: ['wars'],
+  middleway: ['middle', 'mway', 'mmanifesto'],
+  twotruths: ['middle'],
+  anatman: ['atman', 'truth'],
+  personalplanet: ['karmic', 'odom'],
+  antilogos: ['antilogos'],
+  commons: ['commons'],
+  krishna: ['open', 'devotional', 'kali'],
+  commonwealth: ['sapphire', 'thought'],
+};
+
 export const articleById = (id: string) => ARTICLES.find((x) => x.id === id);

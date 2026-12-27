@@ -316,7 +316,7 @@ export function LogosPage({ url, go }: { url: string; go: Go }) {
     );
   }
   const { site, page, path } = res;
-  const nav = Object.entries(site.pages).filter(([, p]) => !p.hidden);
+  const nav = Object.entries(site.pages).filter(([, p]) => !p.hidden && !p.unlisted);
   return (
     <div className={`site skin-${site.skin}`} data-site={site.host}>
       <header>

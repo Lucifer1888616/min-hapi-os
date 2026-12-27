@@ -4,17 +4,22 @@ import { BOOKS } from '../../shared/content/library';
 import { sfx } from '../audio/sound';
 import { getState, know, newId, putDoc, useStore } from '../store';
 
-export function Reflect({ book }: { book: string }) {
-  const b = BOOKS.find((x) => x.id === book)!;
+/** A question and a box whose answer goes into the citizen's own journal. Nothing is scored or read. */
+export function Keep({ title, prompts, fact }: { title: string; prompts: string[]; fact: string }) {
   const [text, setText] = useState('');
   const [saved, setSaved] = useState(false);
   return (
-    <form onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; void putDoc({ id: newId(), folder: 'journal', title: `On ${b.title}`.slice(0, 120), body: `${b.questions[0]}\n\n${text.trim()}`, updated: Date.now() }); setText(''); setSaved(true); know('solved:reflect'); sfx('pick'); }}>
-      {b.questions.map((q) => <p key={q}><i>{q}</i></p>)}
+    <form onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; void putDoc({ id: newId(), folder: 'journal', title: title.slice(0, 120), body: `${prompts[0]}\n\n${text.trim()}`, updated: Date.now() }); setText(''); setSaved(true); know(fact); sfx('pick'); }}>
+      {prompts.map((q) => <p key={q}><i>{q}</i></p>)}
       <textarea aria-label="Your reflection" rows={3} value={text} maxLength={4000} onChange={(e) => { setText(e.target.value); setSaved(false); }} />
       <div className="row"><button type="submit">Keep in my journal</button>{saved && <span className="ok">Kept. Only you can read it.</span>}</div>
     </form>
   );
+}
+
+export function Reflect({ book }: { book: string }) {
+  const b = BOOKS.find((x) => x.id === book)!;
+  return <Keep title={`On ${b.title}`} prompts={b.questions} fact="solved:reflect" />;
 }
 
 const SIGNS = [

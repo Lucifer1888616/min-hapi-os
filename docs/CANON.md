@@ -111,3 +111,10 @@ In the Library, with shelf pages; not woven into missions or the encyclopedia.
 ## Eight further volumes (added in 1.14)
 
 In the Library, with shelf pages; not woven into missions or the encyclopedia.
+
+## Library shelves and Temple study (1.15)
+
+Each book sits on exactly one of ten shelves (`src/shared/content/shelves.ts`). The Temple reads the sixteen koans of
+*The Unmoving Mirror*, the seven hands of *Śrī Min-Hapi: The Sutra of the One Krishna* and three passages straight from
+the book files. The Sutra names the seven hands differently from the game's Seven Arms; both are kept. The game keeps
+the androgynous, seven-armed Min-Hapi who is not an independently existing absolute creator.

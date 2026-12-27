@@ -14,6 +14,8 @@ export interface Page {
   blocks: Block[];
   /** Hidden pages are not listed in the site navigation or search until visited. */
   hidden?: boolean;
+  /** Left out of the site's menu, where an index page lists it instead; still searchable. */
+  unlisted?: boolean;
   /** Flag required to read this page in Campaign mode. */
   requires?: string;
 }

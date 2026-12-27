@@ -1,11 +1,15 @@
 /** Commonwealth Library: every book in full, offline. The text is bundled with the program. */
 import { useEffect, useRef, useState } from 'react';
 import { findPassages, type BookFile, type BookIndexEntry, type Passage } from '../../shared/content/books';
+import { BOOKS } from '../../shared/content/library';
+import { entryOfVolume, SHELVES, shelfOf, volumesOf } from '../../shared/content/shelves';
 import { getState, setSocial, useStore } from '../store';
 import type { AppProps } from './registry';
 
+const titleOf = new Map(BOOKS.map((b) => [b.id, b.title]));
+
 const cache = new Map<string, Promise<unknown>>();
-function load<T>(file: string): Promise<T> {
+export function load<T>(file: string): Promise<T> {
   let hit = cache.get(file);
   if (!hit) {
     hit = fetch(`books/${file}`).then((r) => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return r.json(); });
@@ -21,7 +25,7 @@ export function Reader({ arg, argSeq }: AppProps) {
   const [book, setBook] = useState<BookFile | null>(null);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
-  const [everywhere, setEverywhere] = useState(false);
+  const [scope, setScope] = useState<'book' | 'shelf' | 'all'>('book');
   const [hits, setHits] = useState<Passage[] | null>(null);
   const [target, setTarget] = useState<number | null>(null);
   const place = useStore((s) => s.social.reading[bookId] ?? 0);
@@ -51,7 +55,8 @@ export function Reader({ arg, argSeq }: AppProps) {
   const search = async (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim().length < 3) return;
-    const ids = everywhere ? index.map((b) => b.id) : [bookId];
+    const here = shelfOf(entryOfVolume(bookId));
+    const ids = scope === 'all' ? index.map((b) => b.id) : scope === 'shelf' && here ? here.books.flatMap(volumesOf) : [bookId];
     setHits(findPassages(await Promise.all(ids.map((id) => load<BookFile>(`${id}.json`))), query));
   };
   const open = (h: Passage) => {
@@ -60,13 +65,16 @@ export function Reader({ arg, argSeq }: AppProps) {
     setTarget(h.block);
   };
 
+  // Books under their shelves, in title order; volumes of one book stay together and in order.
+  const shelved = SHELVES.map((s) => ({ ...s, volumes: [...s.books].sort((a, b) => titleOf.get(a)!.localeCompare(titleOf.get(b)!)).flatMap(volumesOf).map((id) => index.find((b) => b.id === id)).filter((b) => !!b) }));
   return (
     <div className="split reader-app">
       <div className="list">
-        <select aria-label="Book" value={bookId} onChange={(e) => { setBookId(e.target.value); setHits(null); setTarget(null); }}>{index.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}</select>
+        <select aria-label="Book" value={bookId} onChange={(e) => { setBookId(e.target.value); setHits(null); setTarget(null); }}>{shelved.map((s) => <optgroup key={s.id} label={s.name}>{s.volumes.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}</optgroup>)}</select>
         <form onSubmit={(e) => void search(e)}>
           <input aria-label="Search the books" placeholder="Search for words…" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <label className="radio"><input type="checkbox" checked={everywhere} onChange={(e) => setEverywhere(e.target.checked)} /><span>All books</span></label>
+          <label className="radio"><input type="checkbox" checked={scope === 'shelf'} onChange={(e) => setScope(e.target.checked ? 'shelf' : 'book')} /><span>This shelf</span></label>
+          <label className="radio"><input type="checkbox" checked={scope === 'all'} onChange={(e) => setScope(e.target.checked ? 'all' : 'book')} /><span>All books</span></label>
           <button type="submit">Search</button>
         </form>
         <ul className="toc">{ready?.sections.map((s, i) => <li key={i}><button data-section={i} className={`l${s.level}${i === at && !hits ? ' on' : ''}`} onClick={() => { setHits(null); goTo(i); }}>{s.title}</button></li>)}</ul>

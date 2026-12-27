@@ -1,21 +1,33 @@
-import { BOOKS } from '../../content/library';
+import { BOOKS, type Book } from '../../content/library';
+import { SHELVES, shelfOf, volumesOf } from '../../content/shelves';
 import { type Page, type Site, h, p, q, ul, table, art, widget } from '../types';
 
-const VOLUMES: Record<string, string[]> = { wars: ['wars1', 'wars2', 'wars3'], vishnushiva: ['vs1', 'vs2'], sapphire: ['sapphire1', 'sapphire2'], idealism: ['idealism1', 'idealism2'], atman: ['atman1', 'atman2'], antichrist: ['antichrist1', 'antichrist2', 'antichrist3', 'antichrist4'], mway: ['mway1', 'mway2'], origin: ['origin1', 'origin2'], philosophy: ['philosophy1', 'philosophy2'], openmiddle: ['openmiddle1', 'openmiddle2'], heaven: ['heaven1', 'heaven2', 'heaven3'], lurianic2v: ['lurianic1', 'lurianic2'], grace: ['grace1', 'grace2', 'grace3'], tree: ['tree1', 'tree2'], syndic: ['syndic1', 'syndic2', 'syndic3'], heavens: ['heavens1', 'heavens2'], gnostics: ['gnostics1', 'gnostics2'], suchness: ['suchness1', 'suchness2'], martia: ['martia1', 'martia2'], faith: ['faith1', 'faith2', 'faith3', 'faith4', 'faith5'], disease: ['disease1', 'disease2', 'disease3', 'disease4'], larp: ['larp1', 'larp2', 'larp3', 'larp4'], androgyne: ['androgyne1', 'androgyne2', 'androgyne3'], demiurge: ['demiurge1', 'demiurge2', 'demiurge3'], lastdeath: ['lastdeath1', 'lastdeath2', 'lastdeath3', 'lastdeath4'], light: ['light1', 'light2'], kali: ['kali1', 'kali2'], bridal: ['bridal1', 'bridal2', 'bridal3', 'bridal4'], others: ['others1', 'others2'], angels: ['angels1', 'angels2'], eternal: ['eternal1', 'eternal2'], nazarene: ['nazarene1', 'nazarene2'], vault: ['vault1', 'vault2'] };
-const fullText = (id: string) => { const ids = VOLUMES[id] ?? [id]; return ids.map((v, i) => widget('read', `${v}:${ids.length > 1 ? `Read volume ${i + 1} in full` : 'Read the book in full'}`)); };
+const fullText = (id: string) => { const ids = volumesOf(id); return ids.map((v, i) => widget('read', `${v}:${ids.length > 1 ? `Read volume ${i + 1} in full` : 'Read the book in full'}`)); };
 
-const bookPages: Record<string, Page> = Object.fromEntries(BOOKS.map((b) => [b.id, { title: b.title, blocks: [
+const byTitle = [...BOOKS].sort((a, b) => a.title.localeCompare(b.title));
+const entry = (b: Book) => `[${b.title}](logos://library/${b.id})`;
+
+const bookPages: Record<string, Page> = Object.fromEntries(BOOKS.map((b) => { const shelf = shelfOf(b.id)!; return [b.id, { title: b.title, unlisted: true, blocks: [
   h(b.title), p(b.about), ...fullText(b.id), q(b.quote, 'from the book'), h('Ideas to carry'), ul(...b.ideas), h('A question to keep'), widget('reflect', b.id),
-  p('By The Logos / Moshe Reed · CC BY-SA 4.0 · [Back to the shelf](logos://library)'),
+  p(`By The Logos / Moshe Reed · CC BY-SA 4.0 · Shelf: [${shelf.name}](logos://library/shelf-${shelf.id}) · [All shelves](logos://library)`),
+] } satisfies Page]; }));
+
+const shelfPages: Record<string, Page> = Object.fromEntries(SHELVES.map((s) => [`shelf-${s.id}`, { title: s.name, blocks: [
+  h(s.name), p(s.blurb),
+  table(['Book', 'About'], ...byTitle.filter((b) => s.books.includes(b.id)).map((b) => [entry(b), b.about.split(/(?<=[.?!])\s/)[0]])),
+  p('[All shelves](logos://library) · [All titles A–Z](logos://library/titles)'),
 ] } satisfies Page]));
 
 export const library: Site = {
   host: 'library', name: 'The Reed Library', motto: 'A map, not a prison.', skin: 'library', icon: '📚',
   pages: {
-    '': { title: 'The Shelf', blocks: [
-      h('The shelf'), p('Every book can be read in full in the Commonwealth Library. These pages are summaries of the books that the Commonwealth’s philosophy draws on. Read, question, and write your own answer. Where a book compares real religious traditions, the comparison is the author’s and not those traditions’ doctrine. The political manifestos argue the author’s own positions; the Commonwealth requires no one to hold them.'),
-      ul(...BOOKS.map((b) => `[${b.title}](logos://library/${b.id})`)),
+    '': { title: 'The Shelves', blocks: [
+      h('The shelves'), p('Every book can be read in full in the Commonwealth Library. These pages are summaries. Read, question, and write your own answer. Where a book compares real religious traditions, the comparison is the author’s and not those traditions’ doctrine.'),
+      table(['Shelf', 'What is on it', 'Books'], ...SHELVES.map((s) => [`[${s.name}](logos://library/shelf-${s.id})`, s.blurb, String(s.books.length)])),
+      p('[All titles A–Z](logos://library/titles)'),
     ] },
+    titles: { title: 'All titles A–Z', blocks: [h('All titles A–Z'), ul(...byTitle.map(entry)), p('[All shelves](logos://library)')] },
+    ...shelfPages,
     ...bookPages,
   },
 };

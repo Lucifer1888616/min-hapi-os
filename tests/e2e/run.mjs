@@ -203,11 +203,29 @@ try {
     await open('encyclopedia'); await page.click('[data-article="personalplanet"]'); await text('Draws on Karmic Forms'); await close('encyclopedia');
   });
 
+  await step('study in the Temple: koans, seven hands, passages', async () => {
+    await open('temple'); const t = page.locator('.window[data-app="temple"]');
+    await t.getByRole('button', { name: 'Koans' }).click(); await t.locator('[data-koan="16"]').waitFor(); await t.getByRole('button', { name: 'I have sat with it. Show the contemplation' }).click();
+    await t.locator('[aria-label="Your reflection"]').fill('The bell has not rung yet.'); await t.getByRole('button', { name: 'Keep in my journal' }).click(); await text('Only you can read it'); await shot('13a-koans');
+    await t.getByRole('button', { name: 'Seven Hands' }).click(); await t.locator('[data-hand="7"]').waitFor();
+    for (let i = 0; i < 7; i++) await t.getByTestId('take-hand').click();
+    await text('All seven taken'); await shot('13b-hands');
+    const facts = (await page.evaluate(() => window.hapi.save.get('game'))).facts;
+    for (const f of ['solved:koan', 'solved:sevenhands']) assert.ok(facts.includes(f), f);
+    await t.getByRole('button', { name: 'Hymns and texts' }).click();
+    for (const id of ['union', 'form', 'vanishing']) { await t.locator(`[data-text="${id}"]`).click(); await t.locator(`[data-passage="${id}"]`).getByRole('button', { name: 'Open the book here' }).waitFor(); }
+    await t.getByRole('button', { name: 'Open the book here' }).click(); await see('.window[data-app="reader"] .booktext'); await text('Who hath arrived?'); await close('reader'); await close('temple');
+    await go('logos://library'); await text('Christian theology and gospels'); await shot('13c-shelves');
+    await go('logos://library/shelf-minhapi'); await text('The Liber Ecstatica de Min-Hapi'); await go('logos://library/titles'); await text('All titles A–Z');
+    await open('encyclopedia'); await page.click('[data-article="minhapi"]'); await page.click('[data-read-more="onekrishna"]'); await see('.window[data-app="reader"] .booktext'); await close('reader'); await close('encyclopedia');
+  });
+
   await step('every book can be read in full', async () => {
     await go('logos://library/regression'); await page.click('[data-read="regression"]'); await see('.window[data-app="reader"] .booktext img');
     const win = page.locator('.window[data-app="reader"]');
     const ids = await win.locator('[aria-label="Book"] option').evaluateAll((o) => o.map((x) => x.value));
     assert.equal(ids.length, 173);
+    assert.equal(await win.locator('[aria-label="Book"] optgroup').count(), 10);
     for (const id of ids) {
       await win.locator('[aria-label="Book"]').selectOption(id);
       await until(async () => (await win.locator('.toc [data-section]').count()) > 10 && (await win.locator('.booktext [data-block]').count()) > 0, id);
