@@ -68,6 +68,22 @@ BOOKS = [
     ('philosophy2', 'The Philosophy of Moshe Reed, Volume II', r'The_Philosophy_of_Moshe_Reed_VOLUME_II\.'),
     ('manypref', 'The Preference for the Many', 'Preference_for_the_Many'),
     ('tiamat', 'The Scripture of Tiamat and Absu', 'TIAMAT AND ABSU'),
+    ('lurianic', 'Understanding Lurianic Mysticism: The Cosmic Drama of Creation and Restoration', r'Cosmic_Drama'),
+    ('lurianic1', 'Understanding Lurianic Mysticism: Divine Manifestation and Cosmic Restoration, Volume 1', r'VOLUME_1_Understanding_Lurianic'),
+    ('lurianic2', 'Understanding Lurianic Mysticism: Divine Manifestation and Cosmic Restoration, Volume 2', r'VOLUME_2_Understanding_Lurianic'),
+    ('grace1', 'Independent Grace Baptist Universalism, Volume 1', r'VOLUME_1_Independent_Grace'),
+    ('grace2', 'Independent Grace Baptist Universalism, Volume 2', r'VOLUME_2_Independent_Grace'),
+    ('grace3', 'Independent Grace Baptist Universalism, Volume 3', r'VOLUME_3_Independent_Grace'),
+    ('tree1', 'The Christian Tree of Grace, Volume 1', r'VOLUME_1_The_Christian_Tree'),
+    ('tree2', 'The Christian Tree of Grace, Volume 2', r'VOLUME_2_The_Christian_Tree'),
+    ('syndic1', 'The Manifesto of Liberal National Syndicalism, Volume 1', r'VOLUME_1_THE_MANIFESTO_OF_LIBERAL'),
+    ('syndic2', 'The Manifesto of Liberal National Syndicalism, Volume 2', r'VOLUME_2_THE_MANIFESTO_OF_LIBERAL'),
+    ('syndic3', 'The Manifesto of Liberal National Syndicalism, Volume 3', r'VOLUME_3_THE_MANIFESTO_OF_LIBERAL'),
+    ('heavens1', 'The Seven Heavens of the Victorious Logos, Volume 1', r'VOLUME_1_The_Seven_Heavens'),
+    ('heavens2', 'The Seven Heavens of the Victorious Logos, Volume 2', r'VOLUME_2_The_Seven_Heavens'),
+    ('gnostics1', 'Against the Gnostics, Volume I', r'VOLUME_I_AGAINST_THE_GNOSTICS'),
+    ('gnostics2', 'Against the Gnostics, Volume II', r'VOLUME_II_AGAINST_THE_GNOSTICS'),
+    ('gods', 'When the Gods Spoke', r'When_the_Gods_Spoke'),
 ]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'renderer', 'public', 'books')
 

@@ -16,7 +16,10 @@ Idealism* (2 volumes), *The Reedian National Anarchism Manifesto* and *The Sapph
 *Ontological Disgustism*, *Servants of the Matrix*, *The Commonwealth of Feeling*, *The Manifesto of the Middle Way*,
 *The Middle Heaven* (3 volumes), *The Middle Way of Moshe Reed* (2 volumes), *The Open Hand*, *The Open Middle*
 (2 volumes), *The Origin of the Moshe Reed Philosophy* (2 volumes), *The Philosophy of Moshe Reed* (2 volumes),
-*The Preference for the Many* and *The Scripture of Tiamat and Absu*. They are licensed under the
+*The Preference for the Many*, *The Scripture of Tiamat and Absu*, *Understanding Lurianic Mysticism* (3 volumes),
+*Independent Grace Baptist Universalism* (3 volumes), *The Christian Tree of Grace* (2 volumes), *The Manifesto of
+Liberal National Syndicalism* (3 volumes), *The Seven Heavens of the Victorious Logos* (2 volumes), *Against the
+Gnostics* (2 volumes) and *When the Gods Spoke*. They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.
