@@ -136,7 +136,8 @@ app.on('web-contents-created', (_e, contents) => contents.on('will-attach-webvie
 app.on('second-instance', () => { win?.restore(); win?.focus(); });
 
 void app.whenReady().then(() => {
-  Menu.setApplicationMenu(null);
+  // macOS only delivers copy, paste and quit through an application menu; elsewhere the game draws its own.
+  Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]) : null);
   handleScheme(join(__dirname, '../renderer'));
   // The interface session gets no permissions and no network.
   const ui = session.defaultSession;

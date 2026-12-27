@@ -75,7 +75,7 @@ export class Browser {
   }
 
   private download(ses: Session, item: Electron.DownloadItem): void {
-    const clean = basename(item.getFilename()).replace(/[\x00-\x1f]/g, '').replace(/^\.+/, '') || 'download';
+    const clean = basename(item.getFilename()).replace(/[\x00-\x1f]/g, '').replace(/[<>:"/\\|?*]/g, '_').replace(/^\.+/, '').replace(/[. ]+$/, '').replace(/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i, '_$1$2') || 'download';
     const ext = extname(clean);
     let path = join(this.downloadDir, clean);
     for (let n = 1; existsSync(path); n++) path = join(this.downloadDir, `${clean.slice(0, clean.length - ext.length)} (${n})${ext}`);

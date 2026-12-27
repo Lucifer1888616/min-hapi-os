@@ -1,7 +1,7 @@
 {
   "name": "min-hapi-os",
   "productName": "MIN-HAPI OS",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "description": "MIN-HAPI OS: The Seventh Terminal. A desktop-simulator game of the Logos Commonwealth with a real web browser and the offline LogosNet.",
   "author": {
     "name": "Logos Commonwealth Computing Authority",
@@ -21,6 +21,8 @@
     "e2e": "node tests/e2e/run.mjs",
     "check": "npm run typecheck && npm test && npm run build && npm run e2e",
     "dist": "npm run build && electron-builder --linux AppImage deb",
+    "dist:win": "npm run build && electron-builder --win --x64",
+    "dist:mac": "npm run build && electron-builder --mac --x64 --arm64",
     "licenses": "node scripts/licenses.mjs"
   },
   "devDependencies": {

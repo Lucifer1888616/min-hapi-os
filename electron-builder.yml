@@ -23,5 +23,16 @@ linux:
   synopsis: A desktop-simulator game of the Logos Commonwealth
   description: MIN-HAPI OS, The Seventh Terminal. A fictional operating system with a real web browser and the offline LogosNet.
   executableArgs: []
+win:
+  target: [portable]
+  icon: build/icon.png
+portable:
+  artifactName: ${name}-${version}-windows-x64.${ext}
+mac:
+  executableName: MIN-HAPI OS
+  target: [dir]
+  icon: build/icon.png
+  category: public.app-category.games
+  identity: null
 artifactName: ${name}-${version}-${arch}.${ext}
 publish: null
