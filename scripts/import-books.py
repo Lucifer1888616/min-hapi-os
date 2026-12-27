@@ -84,6 +84,22 @@ BOOKS = [
     ('gnostics1', 'Against the Gnostics, Volume I', r'VOLUME_I_AGAINST_THE_GNOSTICS'),
     ('gnostics2', 'Against the Gnostics, Volume II', r'VOLUME_II_AGAINST_THE_GNOSTICS'),
     ('gods', 'When the Gods Spoke', r'When_the_Gods_Spoke'),
+    ('suchness1', 'The Book of Imperturbable Suchness, Part 1', r'Imperturbable_Suchness_Part_1'),
+    ('suchness2', 'The Book of Imperturbable Suchness, Part 2', r'Imperturbable_Suchness_Part_2'),
+    ('disease1', 'The Disease of Existence, Part 1', r'DISEASE_OF_EXISTENCE_PART_1'),
+    ('disease2', 'The Disease of Existence, Part 2', r'DISEASE_OF_EXISTENCE_PART_2'),
+    ('disease3', 'The Disease of Existence, Part 3', r'DISEASE_OF_EXISTENCE_PART_3'),
+    ('disease4', 'The Disease of Existence, Part 4', r'DISEASE_OF_EXISTENCE_PART_4'),
+    ('martia1', 'The Martiavyūha Sūtra, Part 1', r'Martiavy.*PART_1'),
+    ('martia2', 'The Martiavyūha Sūtra, Part 2', r'Martiavy.*PART_2'),
+    ('tiamatic', 'The Tiamatic Prison and the Pleroma', r'TIAMATIC_PRISON'),
+    ('unshaken', 'The Unshaken Sutra', r'Unshaken_Sutra'),
+    ('faith1', 'The Way of Adamantine Faith, Volume 1', r'Adamantine[ _]Faith[ _]VOLUME[ _]1[ _]OF'),
+    ('faith2', 'The Way of Adamantine Faith, Volume 2', r'Adamantine[ _]Faith[ _]VOLUME[ _]2[ _]OF'),
+    ('faith3', 'The Way of Adamantine Faith, Volume 3', r'Adamantine[ _]Faith[ _]VOLUME[ _]3[ _]OF'),
+    ('faith4', 'The Way of Adamantine Faith, Volume 4', r'Adamantine[ _]Faith[ _]VOLUME[ _]4[ _]OF'),
+    ('faith5', 'The Way of Adamantine Faith, Volume 5', r'Adamantine[ _]Faith[ _]VOLUME[ _]5[ _]OF'),
+    ('notone', 'The World That Was Not One', r'WORLD_THAT_WAS_NOT_ONE'),
 ]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'renderer', 'public', 'books')
 

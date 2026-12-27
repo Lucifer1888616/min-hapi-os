@@ -19,7 +19,9 @@ Idealism* (2 volumes), *The Reedian National Anarchism Manifesto* and *The Sapph
 *The Preference for the Many*, *The Scripture of Tiamat and Absu*, *Understanding Lurianic Mysticism* (3 volumes),
 *Independent Grace Baptist Universalism* (3 volumes), *The Christian Tree of Grace* (2 volumes), *The Manifesto of
 Liberal National Syndicalism* (3 volumes), *The Seven Heavens of the Victorious Logos* (2 volumes), *Against the
-Gnostics* (2 volumes) and *When the Gods Spoke*. They are licensed under the
+Gnostics* (2 volumes), *When the Gods Spoke*, *The Book of Imperturbable Suchness* (2 parts), *The Disease of Existence*
+(4 parts), *The Martiavyūha Sūtra* (Part 1), *The Tiamatic Prison and the Pleroma*, *The Unshaken Sutra*, *The Way of
+Adamantine Faith* (5 volumes) and *The World That Was Not One*. They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.
@@ -30,5 +32,8 @@ Gnostics* (2 volumes) and *When the Gods Spoke*. They are licensed under the
 The full text and illustrations of these books are included, unchanged apart from layout, in
 `src/renderer/public/books/` under the same licence. Passages they quote from other works remain
 those works' own.
+
+**Exception:** Part 2 of *The Martiavyūha Sūtra* carries no licence statement of its own. It is included at the
+author's request, © The Logos / Moshe Reed, until the author says how it is licensed.
 
 This licence covers the books and the fiction. It does not licence the program code.
