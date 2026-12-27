@@ -84,6 +84,20 @@ BOOKS = [
     ('falseprophet', 'The False Prophet and the Fragmented Revelation', r'False_Prophet'),
     ('goloka', 'The Goloka Transformation Sūtra', r'Goloka_Transformation'),
     ('buddhagospel', 'The Gospel According to the Blessed Buddha', r'Gospel_According_to_the_Blessed'),
+    ('lastdeath1', 'The Gospel of the Last Death, Part 1', r'LAST_DEATH_PART_1'),
+    ('lastdeath2', 'The Gospel of the Last Death, Part 2', r'LAST_DEATH_PART_2'),
+    ('lastdeath3', 'The Gospel of the Last Death, Part 3', r'LAST_DEATH_PART_3'),
+    ('lastdeath4', 'The Gospel of the Last Death, Part 4', r'LAST_DEATH_PART_4'),
+    ('logosgospel', 'The Gospel of the Logos', r'Gospel_of_the_Logos'),
+    ('light1', 'The Great Race of Light, Volume I', r'Race_of_Light_VOLUME_I_of'),
+    ('light2', 'The Great Race of Light, Volume II', r'Race_of_Light_Volume_II_of'),
+    ('brahma', 'The Heaven of Brahmā', r'HEAVEN_OF_BRAHM'),
+    ('cave', 'The Hidden Book of the Cave of Glass', r'Cave_of_Glass'),
+    ('genesis', 'The Hidden Genesis', r'Hidden_Genesis'),
+    ('hiero', 'The Hiero-Elect', r'Hiero-Elect'),
+    ('israel', 'The Israel of God', r'Israel_of_God'),
+    ('kali1', 'The Joyful Path Through Kali Yuga, Volume I', r'Kali_Yuga_VOLUME_I\.'),
+    ('kali2', 'The Joyful Path Through Kali Yuga, Volume II', r'Kali_Yuga_VOLUME_II\.'),
     ('lurianic', 'Understanding Lurianic Mysticism: The Cosmic Drama of Creation and Restoration', r'Cosmic_Drama'),
     ('lurianic1', 'Understanding Lurianic Mysticism: Divine Manifestation and Cosmic Restoration, Volume 1', r'VOLUME_1_Understanding_Lurianic'),
     ('lurianic2', 'Understanding Lurianic Mysticism: Divine Manifestation and Cosmic Restoration, Volume 2', r'VOLUME_2_Understanding_Lurianic'),
@@ -124,7 +138,12 @@ norm = lambda s: re.sub(r'[\W_]+', '', s).lower()
 is_contents = lambda text: len(re.findall(r'\.{6,}', text)) >= 3
 
 
-def page_lines(page):
+# books typeset differently: the size at which a line is a chapter heading, running heads to drop,
+# and whether a numbered verse starts its own paragraph
+TYPESET = {'logosgospel': dict(chapter=12.9, running_head=9.0, verses=True)}
+
+
+def page_lines(page, running_head=0):
     out, images = [], []
     for block in page.get_text('dict', flags=pymupdf.TEXT_PRESERVE_WHITESPACE | pymupdf.TEXT_PRESERVE_IMAGES)['blocks']:
         if block['type'] == 1:
@@ -138,12 +157,15 @@ def page_lines(page):
             x0, y0, x1, y1 = line['bbox']
             out.append(dict(raw=raw, x0=x0, y0=y0, x1=x1, y1=y1, size=round(max(s['size'] for s in spans if s['text'].strip()), 1)))
     out.sort(key=lambda l: (round(l['y0']), l['x0']))
+    # drop a running head at the top of the page
+    out = [l for l in out if not (l['size'] < running_head and l['y0'] < page.rect.height * 0.12)]
     # drop the page number
     out = [l for l in out if not (re.fullmatch(r'\s*\d{1,4}\s*', l['raw']) and l['y0'] > page.rect.height * 0.8)]
     return out, images
 
 
-def kind_of(line, text):
+def kind_of(line, text, chapter=None):
+    if chapter and line['size'] >= chapter: return 'h1'
     if line['size'] >= 19: return 'h1'
     if line['size'] >= 15: return 'h2'
     if line['size'] >= 12.4: return 'h3'
@@ -198,6 +220,7 @@ def cut_by_headings(items, cuts):
 
 def convert(path, bid, title):
     doc = pymupdf.open(path)
+    style = TYPESET.get(bid, {})
     items = []  # dict(kind, text | rows | file, page)
     skipped = set()
     os.makedirs(OUT, exist_ok=True)
@@ -206,7 +229,7 @@ def convert(path, bid, title):
         if is_contents(page.get_text()):
             skipped.add(pno)
             continue
-        lines, images = page_lines(page)
+        lines, images = page_lines(page, style.get('running_head', 0))
         # tables are drawn with rules, so a page without drawings cannot hold one
         tables = page.find_tables().tables if page.get_drawings() else []
         rows_at = []
@@ -249,7 +272,7 @@ def convert(path, bid, title):
             while rows_at and rows_at[0][0] <= line['y0']:
                 items.append(rows_at.pop(0)[1]); prev = None
             text = clean(line['raw'])
-            kind = kind_of(line, text)
+            kind = kind_of(line, text, style.get('chapter'))
             last = items[-1] if items else None
             same = False
             if prev is not None and last and 'raw' in last:
@@ -262,6 +285,8 @@ def convert(path, bid, title):
                 same = not re.search(r'[.!?:”"’)]\s*$', last['raw']) and (text[0].islower() or last['x1'] > 300)
             # a zero-width space ends a line the author broke on purpose
             if same and last['raw'].rstrip(' ').endswith('\u200b') and not last['kind'].startswith('h'):
+                same = False
+            if same and style.get('verses') and re.match(r'\d+\s', text):
                 same = False
             if same:
                 last['raw'] = join(last['raw'], line['raw']); last['x1'] = line['x1']; last['page'] = pno
@@ -306,7 +331,7 @@ def convert(path, bid, title):
     want = collections.Counter()
     for pno, page in enumerate(doc):
         if pno in skipped: continue
-        lines, _ = page_lines(page)
+        lines, _ = page_lines(page, style.get('running_head', 0))
         for l in lines: want.update(c for c in norm(l['raw']))
     have = collections.Counter()
     for s in sections:

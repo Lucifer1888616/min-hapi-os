@@ -61,7 +61,7 @@ the conversations of Vex-19 and Nefret, and Captain Aneth's letter.
 
 ## Full texts (added in 1.3)
 
-All one hundred and three volumes are in the Commonwealth Library application, including the authors' notes.
+All one hundred and seventeen volumes are in the Commonwealth Library application, including the authors' notes.
 The printed contents pages and page numbers are left out. The sources are copied, not edited;
 layout (line breaks, some tables) may differ from the PDFs.
 
@@ -88,5 +88,9 @@ In the Library, with shelf pages; not woven into missions or the encyclopedia.
 In the Library, with shelf pages; not woven into missions or the encyclopedia.
 
 ## Sixteen further volumes (added in 1.9)
+
+In the Library, with shelf pages; not woven into missions or the encyclopedia.
+
+## Fourteen further volumes (added in 1.10)
 
 In the Library, with shelf pages; not woven into missions or the encyclopedia.

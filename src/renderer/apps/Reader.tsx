@@ -94,7 +94,7 @@ export function Reader({ arg, argSeq }: AppProps) {
                 const Tag = ({ h1: 'h2', h2: 'h3', h3: 'h4', p: 'p', quote: 'blockquote', li: 'p' } as const)[b[0]];
                 return <Tag key={i} data-block={i} className={`${b[0] === 'li' ? 'bullet' : ''}${mark}`}>{b[1]}</Tag>;
               })}
-              <p className="small">{ready!.title} · © 2026 The Logos / Moshe Reed · CC BY-SA 4.0</p>
+              <p className="small">{ready!.title} · {ready!.id === 'logosgospel' ? '© 2025 The Logos' : '© 2026 The Logos / Moshe Reed'} · CC BY-SA 4.0</p>
             </>
           )}
         </article>

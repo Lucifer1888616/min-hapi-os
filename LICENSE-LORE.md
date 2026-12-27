@@ -24,7 +24,10 @@ Gnostics* (2 volumes), *When the Gods Spoke*, *The Book of Imperturbable Suchnes
 Adamantine Faith* (5 volumes), *The World That Was Not One*, *Spiritually Transgender*, *St. Gregory of Nyssa and
 Scripture on the Evils of Slave-Owning*, *The Adulting LARP* (4 volumes), *The Androgynous Spirit* (3 volumes),
 *The Demiurge Was Never Elsewhere* (3 parts), *The Disappointing Truth*, *The False Prophet and the Fragmented
-Revelation*, *The Goloka Transformation Sūtra* and *The Gospel According to the Blessed Buddha*. They are licensed under the
+Revelation*, *The Goloka Transformation Sūtra*, *The Gospel According to the Blessed Buddha*, *The Gospel of the Last Death*
+(4 parts), *The Gospel of the Logos*, *The Great Race of Light* (2 volumes), *The Heaven of Brahmā*, *The Hidden Book
+of the Cave of Glass*, *The Hidden Genesis*, *The Hiero-Elect*, *The Israel of God* and *The Joyful Path Through Kali
+Yuga* (2 volumes). They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.

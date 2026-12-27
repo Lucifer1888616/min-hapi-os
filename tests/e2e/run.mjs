@@ -207,7 +207,7 @@ try {
     await go('logos://library/regression'); await page.click('[data-read="regression"]'); await see('.window[data-app="reader"] .booktext img');
     const win = page.locator('.window[data-app="reader"]');
     const ids = await win.locator('[aria-label="Book"] option').evaluateAll((o) => o.map((x) => x.value));
-    assert.equal(ids.length, 103);
+    assert.equal(ids.length, 117);
     for (const id of ids) {
       await win.locator('[aria-label="Book"]').selectOption(id);
       await until(async () => (await win.locator('.toc [data-section]').count()) > 10 && (await win.locator('.booktext [data-block]').count()) > 0, id);
@@ -216,7 +216,8 @@ try {
       const broken = await page.evaluate(async (id) => {
         const book = await (await fetch(`books/${id}.json`)).json();
         const files = book.sections.flatMap((s) => s.blocks).filter((b) => b[0] === 'img').map((b) => b[1]);
-        if (!files.length) return ['no images'];
+        // The Gospel of the Logos is text only; every other book has at least one picture.
+        if (!files.length) return id === 'logosgospel' ? [] : ['no images'];
         const bad = [];
         for (const f of files) { const img = new Image(); img.src = `books/${f}`; await img.decode().catch(() => bad.push(f)); }
         return bad;
