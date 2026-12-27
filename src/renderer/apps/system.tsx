@@ -142,7 +142,7 @@ export function Chronicle(_: AppProps) {
   const [hints, setHints] = useState<string[]>([]);
   if (game.mode !== 'campaign') return <div className="pad"><h3>Chronicle</h3><p>You are using the free desktop. Missions are paused.</p><button onClick={() => setMode('campaign')}>Return to the campaign</button></div>;
   const ending = ENDINGS.find((e) => e.id === game.ending);
-  const chapter = CHAPTERS[Math.min(game.chapter, 12) - 1];
+  const chapter = CHAPTERS[Math.min(game.chapter, CHAPTERS.length) - 1];
   const list = (objectives: typeof chapter.objectives, optional = false) => objectives.map((o) => {
     const done = game.facts.includes(o.need);
     return <li key={o.id} data-objective={o.id} className={done ? 'done' : ''}>{done ? '☑' : '☐'} {o.text}{optional && <small> (optional)</small>}
@@ -151,7 +151,8 @@ export function Chronicle(_: AppProps) {
   return (
     <div className="pad scroll">
       <h3>The Seventh Terminal</h3>
-      {ending ? <><h4>Ending: {ending.title}</h4><p>{ending.text}</p></> : <>
+      {ending && <><h4>Ending: {ending.title}</h4><p>{ending.text}</p></>}
+      {game.chapter > CHAPTERS.length ? <p className="ok">The three gates are walked. The garden is planted.</p> : <>
         <h4 data-testid="chapter">Chapter {chapter.n}: {chapter.title}</h4><p><i>{chapter.summary}</i></p>
         <ul className="objectives">{list(chapter.objectives)}{list(chapter.optional ?? [], true)}</ul>
       </>}

@@ -3,7 +3,7 @@
 *Beyond the Black Cube, Through the Logos.*
 
 A desktop-simulator game set in the Pleiadian Wars / Monad–Logos universe: a fictional operating
-system with a real web browser, the offline LogosNet, a twelve-chapter campaign and seven arcade
+system with a real web browser, the offline LogosNet, a thirteen-chapter campaign and seven arcade
 games. It runs as an ordinary application on Linux; it does not replace or modify Linux.
 
 ## Install on Linux Mint
@@ -11,14 +11,14 @@ games. It runs as an ordinary application on Linux; it does not replace or modif
 **Debian package (recommended):**
 
 ```bash
-sudo apt install ./min-hapi-os-1.15.0-amd64.deb
+sudo apt install ./min-hapi-os-1.16.0-amd64.deb
 ```
 
 **AppImage:**
 
 ```bash
-chmod +x min-hapi-os-1.15.0-x86_64.AppImage
-./min-hapi-os-1.15.0-x86_64.AppImage
+chmod +x min-hapi-os-1.16.0-x86_64.AppImage
+./min-hapi-os-1.16.0-x86_64.AppImage
 ```
 
 AppImages usually need FUSE 2 (`sudo apt install libfuse2t64`, or `libfuse2` on older releases),

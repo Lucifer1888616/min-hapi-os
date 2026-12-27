@@ -167,6 +167,26 @@ try {
     await text('There are very many'); await shot('08-ending');
     await open('chronicle'); await text('The Cup Returned to the River'); await close('chronicle');
   });
+  await step('chapter 13: the three gates of Abhirati', async () => {
+    await open('mail'); await readMail('abhirati'); await close('mail');
+    await go('logos://abhirati'); await see('[data-site="abhirati"] main figure, [data-site="abhirati"] main h2'); await shot('08a-assembly');
+    await go('logos://abhirati/compassion');
+    await page.click('[data-situation="friend"] button:has-text("Lay out three things")'); await text('What was missing?');
+    for (const [id, label] of [['friend', 'Stay, and listen'], ['enemy', 'Hold the boundary'], ['oneself', 'Take what it teaches']]) await page.click(`[data-situation="${id}"] button:has-text("${label}")`);
+    await see('[data-gate="compassion"]'); await shot('08b-compassion');
+    await go('logos://abhirati/wisdom');
+    for (const b of ['The body', 'The feelings', 'The thoughts', 'The memories', 'The labels']) await page.getByRole('button', { name: b, exact: true }).click();
+    await page.getByRole('button', { name: /^Neither: causes carry on/ }).click(); await see('[data-gate="wisdom"]');
+    await go('logos://abhirati/suchness');
+    await page.getByRole('button', { name: 'Keep hold of it' }).click(); await text('The glass clouds over');
+    for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Let it be reflected' }).click();
+    await see('[data-gate="suchness"]'); await shot('08c-suchness');
+    await open('messenger'); await chat('matangi', 'matangi1', 'release'); await shot('08d-guide'); await close('messenger');
+    await go('logos://abhirati/verse'); await text('The First Great Gate is Compassion.');
+    await go('logos://abhirati/garden');
+    for (const s of ['Compassion', 'Wisdom', 'Imperturbable Suchness']) await page.getByRole('button', { name: `Plant ${s}` }).click();
+    await see('[data-gate="garden"]'); await chapter(14); await shot('08e-garden');
+  });
 
   await step('every LogosNet site renders', async () => {
     await open('settings'); await page.selectOption('[data-testid="mode"]', 'free'); await close('settings');

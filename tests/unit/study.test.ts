@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BookFile, BookIndexEntry } from '../../src/shared/content/books';
+import { FLAMES, SITUATIONS, SUTRA } from '../../src/shared/content/abhirati';
 import { ARTICLES, READING } from '../../src/shared/content/encyclopedia';
 import { BOOKS } from '../../src/shared/content/library';
 import { SHELVES, VOLUMES, volumesOf } from '../../src/shared/content/shelves';
@@ -35,5 +36,17 @@ describe('study material from the books', () => {
       expect(ARTICLES.some((a) => a.id === article), article).toBe(true);
       for (const b of books) expect(BOOKS.some((x) => x.id === b), b).toBe(true);
     }
+  });
+});
+
+describe('Abhirati', () => {
+  it('quotes the sūtra in its own words', () => {
+    const plain = (x: string) => x.replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
+    const book = plain(file<BookFile>('unboundless').sections.flatMap((s) => s.blocks).map((b) => (b[0] === 'img' || b[0] === 'table' ? '' : b[1])).join(' '));
+    for (const line of Object.values(SUTRA).flat()) expect(book.includes(plain(line)), line).toBe(true);
+  });
+  it('gives every gate exactly one answer that opens it', () => {
+    for (const s of SITUATIONS) expect(s.choices.filter((c) => c.opens), s.id).toHaveLength(1);
+    expect(FLAMES.filter((f) => f.opens)).toHaveLength(1);
   });
 });

@@ -7,7 +7,7 @@ export interface GameState {
   version: 1;
   citizen: string;
   mode: Mode;
-  /** Chapter in progress, 1..12; 13 once an ending is chosen. */
+  /** Chapter in progress, 1..13; 14 once the three gates are done. The ending is chosen in 12. */
   chapter: number;
   facts: string[];
   credits: number;
@@ -30,7 +30,9 @@ export function loadGame(raw: unknown): GameState | null {
   if (!s || typeof s !== 'object' || s.version !== 1) return null;
   if (typeof s.citizen !== 'string' || !Array.isArray(s.facts) || typeof s.credits !== 'number') return null;
   const base = newGame(s.citizen);
-  return { ...base, ...s, owned: Array.isArray(s.owned) ? s.owned : [], answers: s.answers ?? {}, scores: s.scores ?? {} };
+  // A campaign finished before a later chapter existed opens that chapter now.
+  const facts = Number.isInteger(s.chapter) && s.chapter! <= CHAPTERS.length && !s.facts.includes(`ch${s.chapter}`) ? [...s.facts, `ch${s.chapter}`] : s.facts;
+  return { ...base, ...s, facts, owned: Array.isArray(s.owned) ? s.owned : [], answers: s.answers ?? {}, scores: s.scores ?? {} };
 }
 
 /** Outside campaign mode nothing is locked. */

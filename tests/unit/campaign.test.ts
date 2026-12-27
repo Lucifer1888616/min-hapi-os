@@ -31,8 +31,8 @@ function playThrough(choices: Record<string, string>): GameState {
 }
 
 describe('The Seventh Terminal', () => {
-  it('has twelve chapters in the order of the brief', () => {
-    expect(CHAPTERS.map((c) => c.title)).toEqual(['Welcome to the Commonwealth', 'The Message from Hyperborea', 'The Seven-Armed Temple', 'The Forgotten Agarthan Network', 'Archives of the Galactic War', 'The Martian Schism', 'The Voice of AION-7', 'The Saturnian Database', 'The Prison of Perception', 'The Mantid Revelation', 'Beyond the False Absolute', 'The Impermanent Commonwealth']);
+  it('has the twelve chapters of the brief in order, then Abhirati', () => {
+    expect(CHAPTERS.map((c) => c.title)).toEqual(['Welcome to the Commonwealth', 'The Message from Hyperborea', 'The Seven-Armed Temple', 'The Forgotten Agarthan Network', 'Archives of the Galactic War', 'The Martian Schism', 'The Voice of AION-7', 'The Saturnian Database', 'The Prison of Perception', 'The Mantid Revelation', 'Beyond the False Absolute', 'The Impermanent Commonwealth', 'The Three Gates of Abhirati']);
     const npcs = new Set(NPCS.map((n) => n.id));
     for (const m of [...MAIL, ...CHATS]) expect(npcs.has('from' in m ? m.from : m.npc)).toBe(true);
   });
@@ -47,6 +47,24 @@ describe('The Seventh Terminal', () => {
   it('opens all five endings to a thorough citizen', () => {
     const s = playThrough({ brannoc1: 'water', aion2: 'want', anuket1: 'leave', emptiness: 'yes', vell1: 'ask' });
     expect(ENDINGS.every((e) => endingAvailable(s, e.id))).toBe(true);
+  });
+  it('opens Abhirati after an ending, and the three gates can be walked', () => {
+    let s = chooseEnding(playThrough({}), 'open').state;
+    expect(s.facts).toContain('ch13');
+    s = learn(s, 'mail:abhirati', 'visit:logos://abhirati', 'solved:gate-compassion', 'solved:gate-wisdom').state;
+    expect(answer(s, 'matangi1', 'release').state).toBe(s);
+    s = learn(s, 'solved:gate-suchness').state;
+    s = answer(s, 'matangi1', 'release').state;
+    expect(s.chapter).toBe(13);
+    s = learn(s, 'solved:planting').state;
+    expect(s.chapter).toBe(14);
+    expect(s.ending).toBe('open');
+  });
+  it('opens Abhirati for a campaign finished before the chapter existed', () => {
+    const old = chooseEnding(playThrough({}), 'open').state;
+    const stored = { ...old, facts: old.facts.filter((f) => f !== 'ch13') };
+    expect(loadGame(JSON.parse(JSON.stringify(stored)))!.facts).toContain('ch13');
+    expect(loadGame(JSON.parse(JSON.stringify(newGame())))!.facts).toEqual(['ch1']);
   });
   it('branches on choices', () => {
     const s = playThrough({ sethrak1: 'severe' });

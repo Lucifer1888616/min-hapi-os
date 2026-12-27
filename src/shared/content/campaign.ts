@@ -70,6 +70,15 @@ export const CHAPTERS: Chapter[] = [
   { n: 12, title: 'The Impermanent Commonwealth', summary: 'What should be done with a supervisor\'s chair?', reward: 500, objectives: [
     o('c12-decide', 'Decide the fate of the Seventh Terminal', 'ending', 'logos://commonwealth/seventh'),
   ] },
+  { n: 13, title: 'The Three Gates of Abhirati', summary: 'The inquiry did not end with your terminal. A light stands in the east.', reward: 500, objectives: [
+    o('c13-mail', 'Read the letter about a light in the east', 'mail:abhirati', 'It is in HapiMail.'),
+    o('c13-assembly', 'Stand in the assembly at Abhirati', 'visit:logos://abhirati', 'logos://abhirati'),
+    o('c13-compassion', 'Pass the First Gate: Compassion', 'solved:gate-compassion', 'logos://abhirati/compassion'),
+    o('c13-wisdom', 'Pass the Second Gate: Wisdom', 'solved:gate-wisdom', 'logos://abhirati/wisdom'),
+    o('c13-suchness', 'Pass the Third Gate: Imperturbable Suchness', 'solved:gate-suchness', 'logos://abhirati/suchness'),
+    o('c13-guide', 'Answer the guide', 'answered:matangi1', 'Commonwealth Messenger, once all three gates are open.'),
+    o('c13-garden', 'Help the gardener plant', 'solved:planting', 'logos://abhirati/garden'),
+  ], optional: [o('x-verse', 'Read the verse of the three gates', 'visit:logos://abhirati/verse', 'logos://abhirati/verse')] },
 ];
 
 const c = (id: string, label: string, reply: string, ...grants: string[]): Choice => ({ id, label, reply, grants });
@@ -100,6 +109,7 @@ export const MAIL: Mail[] = [
     c('void', 'Tell them nothing matters', 'If nothing matters it does not matter that I ignore you. I find I still care.', 'nihilist'),
   ] },
   { id: 'aneth', from: 'aneth', when: ['ending'], subject: 'From the Horizon Eternal, 473 APW', body: 'Citizen,\n\nI command the Horizon Eternal. Past the mapped territories we have met a black structure with what appears to be a seventh face. Something in it said:\n\n“You have destroyed the throne. You have not discovered the kingdom.”\n\nI do not know who speaks. I am not asking you to decide. I am telling you the inquiry did not end with your terminal.\n\n— Captain Vaelora Aneth' },
+  { id: 'abhirati', from: 'reed', when: ['ch13'], subject: 'A light in the east', body: 'Citizen,\n\nYour decision is in the register. Something else has opened, and it asks nothing of the register at all.\n\nThere is a sūtra I set down about a guide who comes to a troubled seeker and leads them through three gates. I have put a node of it on the LogosNet: logos://abhirati\n\nIt is a telling, not a map of the heavens. Go if you wish. You owe neither me nor anyone there a thing.\n\n— Moshe Reed' },
   { id: 'after', from: 'ilse', when: ['ending'], subject: 'A note for the register', body: 'The register now records a decision about a seventh entry. It records it as made on a date, by a person, under conditions — and therefore open to those who come after.\n\nYour terminal remains yours.\n\n— Ilse' },
 ];
 
@@ -137,6 +147,11 @@ export const CHATS: ChatNode[] = [
     c('burn', 'Burn the card', 'Then no one can find what he did, and those he did it to have claims too. I will amend it instead.', 'revised-card'),
   ] },
   { id: 'sethrak2', npc: 'sethrak', when: ['ch12', 'ally:sethrak'], lines: ['Whatever you choose, leave a way to take it back. That is all the military advice I have left.'] },
+  { id: 'matangi1', npc: 'matangi', when: ['ch13', 'solved:gate-compassion', 'solved:gate-wisdom', 'solved:gate-suchness'], lines: ['Three gates, and here you are still looking for me.', 'If attachment to me keeps you from waking, then I have become the obstacle. What will you do with this guide?'], choices: [
+    c('release', 'Thank you, and let you go', 'Then nothing of yours goes with me. The compassion you practised was never mine to keep. There is a gardener who could use a hand.', 'guide:released'),
+    c('keep', 'Stay. I will build you a throne', 'You have read what thrones do. I will not sit in it. Honor the boat; do not carry it. Go and see the gardener.', 'guide:asked-to-stay'),
+    c('ask', 'Where could you go?', 'Now you are asking as I would. Wherever suffering is met with understanding, you will not need my name for it. The gardener is waiting.', 'guide:where'),
+  ] },
 ];
 
 export interface Ending { id: string; title: string; offer: string; requires: string[]; missing: string; text: string; }

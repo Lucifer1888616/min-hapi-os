@@ -9,6 +9,7 @@ import { formatLogos, parseLogos } from '../../shared/logosnet/url';
 import { Picture, SevenStars } from '../art/Art';
 import { playMusic, sfx, stopMusic, nowPlaying, STATIONS } from '../audio/sound';
 import { commit, getState, know, setSocial, useStore } from '../store';
+import { Garden, GateCompassion, GateSuchness, GateWisdom } from './abhiratiWidgets';
 import { Inference, MiddleWay, Perspectives, Reflect, Triad, Wardens } from './frameworkWidgets';
 import { MarketStalls } from './MarketStalls';
 import { launch } from './registry';
@@ -251,6 +252,10 @@ function Widget({ name, arg, go }: { name: string; arg?: string; go: Go }) {
     case 'claims': return <Claims />;
     case 'trace': return <Trace />;
     case 'worlds': return <Worlds />;
+    case 'gate-compassion': return <GateCompassion />;
+    case 'gate-wisdom': return <GateWisdom />;
+    case 'gate-suchness': return <GateSuchness />;
+    case 'garden': return <Garden />;
     case 'guestbook': return <Guestbook board={arg!} />;
     case 'offering': return <div><p className="lamps">{'🪔'.repeat(Math.min(21, social.lamps)) || 'No lamps yet.'}</p><button onClick={() => { setSocial({ lamps: getState().social.lamps + 1 }); know('solved:lamp'); sfx('pick'); }}>Light a lamp</button></div>;
     case 'cipher': return game.facts.includes('solved:ledger') ? <p className="ok">SEVENTH ARM. The ledger's seed list is now in your Explorer archives.</p>

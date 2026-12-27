@@ -55,7 +55,7 @@ export function run(line: string, ctx: TermContext): TermResult {
     case 'help': case 'man': return say(...HELP);
     case 'clear': res.clear = true; return res;
     case 'pwd': return say(ctx.cwd);
-    case 'whoami': return say(`${state.citizen} — citizen of the Logos Commonwealth (chapter ${Math.min(state.chapter, 12)})`);
+    case 'whoami': return say(`${state.citizen} — citizen of the Logos Commonwealth (chapter ${Math.min(state.chapter, 13)})`);
     case 'date': return say('Era: After the Pleiadian Wars. Your own clock is on the taskbar.');
     case 'sysinfo': return say('MIN-HAPI OS · Logos Commonwealth Computing Authority', 'Shell: ledger-sh (virtual)', `Credits: ${state.credits}`, 'Telemetry: none');
     case 'echo': return say(args.join(' '));

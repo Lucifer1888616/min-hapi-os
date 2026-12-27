@@ -118,3 +118,10 @@ Each book sits on exactly one of ten shelves (`src/shared/content/shelves.ts`). 
 *The Unmoving Mirror*, the seven hands of *Śrī Min-Hapi: The Sutra of the One Krishna* and three passages straight from
 the book files. The Sutra names the seven hands differently from the game's Seven Arms; both are kept. The game keeps
 the androgynous, seven-armed Min-Hapi who is not an independently existing absolute creator.
+
+## Chapter 13: the Three Gates of Abhirati (1.16)
+
+Follows *The Sūtra of Compassion Unboundless*: the assembly, the gates of Compassion, Wisdom and Imperturbable Suchness,
+the guide who will not be clung to, and the gardener. Lines shown as the sūtra's are checked against the book by a test.
+The situations, choices and puzzles are written for the game. It opens after any ending, so the twelve chapters of the
+brief are unchanged, and campaigns already finished pick it up on their next start.
