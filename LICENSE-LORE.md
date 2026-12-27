@@ -30,7 +30,11 @@ of the Cave of Glass*, *The Hidden Genesis*, *The Hiero-Elect*, *The Israel of G
 Yuga* (2 volumes), *Beyond the Throne of Ignorance*, *Beyond the Veil*, *From Violence to Commonwealth*, *Israel Among the
 Nations*, *Joseph Smith Defended*, *Prime Earth and the Saturn–Moon Matrix*, *Radical Hyper-Universalism*, *Radical
 Predestination*, *Sabaoth Brahma*, *Śrī Min-Hapi: The Sutra of the One Krishna*, *The Adamantine Akṣobhyavyūha*,
-*The Adversary and the Argument* and *The Bridal Mystery of the Uncreated Sun* (4 volumes). They are licensed under the
+*The Adversary and the Argument* *The Bridal Mystery of the Uncreated Sun* (4 volumes),
+*The Exile of the Pneumatic*, *The Gospel of Omnism*, *The Liber Ecstatica de Min-Hapi*, *The Mark of Initiation*, *The
+Odom Revelation*, *The Problem Is Other People* (2 volumes), *The Prophecy of Ishmael and the Victorious Logos*, *The
+Purpose of Life*, *The Ratnasambhava Sūtra*, *The Saturn of Forgetfulness*, *The Smiling Archon*, *The Sūtra of
+Compassion Unboundless*, *The Unmoving Mirror*, *The Veil of Soul Healer* and *The Wounded Cosmos*. They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.

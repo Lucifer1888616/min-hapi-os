@@ -1,7 +1,7 @@
 {
   "name": "min-hapi-os",
   "productName": "MIN-HAPI OS",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "MIN-HAPI OS: The Seventh Terminal. A desktop-simulator game of the Logos Commonwealth with a real web browser and the offline LogosNet.",
   "author": {
     "name": "Logos Commonwealth Computing Authority",
