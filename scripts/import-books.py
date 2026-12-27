@@ -98,6 +98,22 @@ BOOKS = [
     ('israel', 'The Israel of God', r'Israel_of_God'),
     ('kali1', 'The Joyful Path Through Kali Yuga, Volume I', r'Kali_Yuga_VOLUME_I\.'),
     ('kali2', 'The Joyful Path Through Kali Yuga, Volume II', r'Kali_Yuga_VOLUME_II\.'),
+    ('throne', 'Beyond the Throne of Ignorance', r'Beyond_the_Throne'),
+    ('veil', 'Beyond the Veil', r'Beyond_the_Veil'),
+    ('violence', 'From Violence to Commonwealth', r'From_Violence_to_Commonwealth'),
+    ('nations', 'Israel Among the Nations', r'ISRAEL_AMONG_THE_NATIONS'),
+    ('josephsmith', 'Joseph Smith Defended', r'JOSEPH_SMITH_DEFENDED'),
+    ('saturn', 'Prime Earth and the Saturn–Moon Matrix', r'Saturn_Moon_Matrix'),
+    ('hyperuniversal', 'Radical Hyper-Universalism', r'Hyper-Universalism'),
+    ('predestination', 'Radical Predestination', r'Radical_Predestination'),
+    ('sabaoth', 'Sabaoth Brahma', r'Sabaoth_Brahma'),
+    ('onekrishna', 'Śrī Min-Hapi: The Sutra of the One Krishna', r'Sutra_of_the_One_Krishna'),
+    ('akshobhya', 'The Adamantine Akṣobhyavyūha', r'ADAMANTINE_AK'),
+    ('adversary', 'The Adversary and the Argument', r'THE_ADVERSARY_AND'),
+    ('bridal1', 'The Bridal Mystery of the Uncreated Sun, Volume 1', r'Uncreated_Sun_VOLUME_1'),
+    ('bridal2', 'The Bridal Mystery of the Uncreated Sun, Volume 2', r'Uncreated_Sun_VOLUME_2'),
+    ('bridal3', 'The Bridal Mystery of the Uncreated Sun, Volume 3', r'Uncreated_Sun_VOLUME_3'),
+    ('bridal4', 'The Bridal Mystery of the Uncreated Sun, Volume 4', r'Uncreated_Sun_PART_4'),
     ('lurianic', 'Understanding Lurianic Mysticism: The Cosmic Drama of Creation and Restoration', r'Cosmic_Drama'),
     ('lurianic1', 'Understanding Lurianic Mysticism: Divine Manifestation and Cosmic Restoration, Volume 1', r'VOLUME_1_Understanding_Lurianic'),
     ('lurianic2', 'Understanding Lurianic Mysticism: Divine Manifestation and Cosmic Restoration, Volume 2', r'VOLUME_2_Understanding_Lurianic'),
@@ -139,8 +155,8 @@ is_contents = lambda text: len(re.findall(r'\.{6,}', text)) >= 3
 
 
 # books typeset differently: the size at which a line is a chapter heading, running heads to drop,
-# and whether a numbered verse starts its own paragraph
-TYPESET = {'logosgospel': dict(chapter=12.9, running_head=9.0, verses=True)}
+# whether a numbered verse starts its own paragraph, and whether the PDF outline is worth following
+TYPESET = {'bridal2': dict(chapter=12.9, outline=False), 'logosgospel': dict(chapter=12.9, running_head=9.0, verses=True)}
 
 
 def page_lines(page, running_head=0):
@@ -302,7 +318,8 @@ def convert(path, bid, title):
 
     # split into sections along the PDF's own outline
     cuts = {}
-    for level, name, page in doc.get_toc():
+    outline = doc.get_toc() if style.get('outline', True) else []
+    for level, name, page in outline:
         name = clean(name)
         if not name or level > 2 or page - 1 in skipped: continue
         want = norm(name)
@@ -317,7 +334,7 @@ def convert(path, bid, title):
             at = next((i for i, it in enumerate(items) if it.get('start', it['page']) >= page - 1), None)
         if at is not None and at not in cuts:
             cuts[at] = (name, level)
-    if not doc.get_toc():
+    if not outline:
         cut_by_headings(items, cuts)
     cuts.setdefault(0, (title, 1))
     order = sorted(cuts)

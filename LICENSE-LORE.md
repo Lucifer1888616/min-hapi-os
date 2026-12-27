@@ -26,8 +26,11 @@ Scripture on the Evils of Slave-Owning*, *The Adulting LARP* (4 volumes), *The A
 *The Demiurge Was Never Elsewhere* (3 parts), *The Disappointing Truth*, *The False Prophet and the Fragmented
 Revelation*, *The Goloka Transformation Sūtra*, *The Gospel According to the Blessed Buddha*, *The Gospel of the Last Death*
 (4 parts), *The Gospel of the Logos*, *The Great Race of Light* (2 volumes), *The Heaven of Brahmā*, *The Hidden Book
-of the Cave of Glass*, *The Hidden Genesis*, *The Hiero-Elect*, *The Israel of God* and *The Joyful Path Through Kali
-Yuga* (2 volumes). They are licensed under the
+of the Cave of Glass*, *The Hidden Genesis*, *The Hiero-Elect*, *The Israel of God* *The Joyful Path Through Kali
+Yuga* (2 volumes), *Beyond the Throne of Ignorance*, *Beyond the Veil*, *From Violence to Commonwealth*, *Israel Among the
+Nations*, *Joseph Smith Defended*, *Prime Earth and the Saturn–Moon Matrix*, *Radical Hyper-Universalism*, *Radical
+Predestination*, *Sabaoth Brahma*, *Śrī Min-Hapi: The Sutra of the One Krishna*, *The Adamantine Akṣobhyavyūha*,
+*The Adversary and the Argument* and *The Bridal Mystery of the Uncreated Sun* (4 volumes). They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.
