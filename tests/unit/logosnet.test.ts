@@ -1,6 +1,8 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { findPassages, type BookFile } from '../../src/shared/content/books';
 import { classifyInput, parseLogos } from '../../src/shared/logosnet/url';
-import { resolve, search, SITES } from '../../src/shared/logosnet/registry';
+import { resolve, search, siteByHost, SITES } from '../../src/shared/logosnet/registry';
 import { parseInline, parseMarkup } from '../../src/shared/logosnet/markup';
 import { ARTICLES } from '../../src/shared/content/encyclopedia';
 import { BOOKS } from '../../src/shared/content/library';
@@ -58,6 +60,26 @@ describe('LogosNet', () => {
     const ids = new Set(ARTICLES.map((a) => a.id));
     for (const id of ['arising', 'emptiness', 'regression', 'monad', 'logos', 'modal', 'impermanence', 'wars', 'empire', 'mantid', 'cube', 'commonwealth']) expect(ids.has(id), id).toBe(true);
     for (const a of ARTICLES) for (const s of a.see) expect(ids.has(s), `${a.id} -> ${s}`).toBe(true);
+  });
+});
+
+describe('the books in full', () => {
+  const dir = 'src/renderer/public/books';
+  const index = JSON.parse(readFileSync(`${dir}/index.json`, 'utf8')) as { id: string; sections: number; words: number }[];
+  const books = index.map((b) => JSON.parse(readFileSync(`${dir}/${b.id}.json`, 'utf8')) as BookFile);
+  it('holds all sixteen volumes, with their images', () => {
+    expect(books).toHaveLength(16);
+    expect(index.reduce((n, b) => n + b.words, 0)).toBeGreaterThan(460_000);
+    for (const [i, b] of books.entries()) {
+      expect(b.sections.length, b.id).toBe(index[i].sections);
+      for (const s of b.sections) for (const block of s.blocks) if (block[0] === 'img') expect(existsSync(`${dir}/${block[1]}`), block[1]).toBe(true);
+    }
+  });
+  it('can be searched, and every shelf link opens a real volume', () => {
+    expect(findPassages(books, 'you have not discovered the kingdom').length).toBeGreaterThan(0);
+    expect(findPassages(books, 'xyzzyplugh')).toEqual([]);
+    const ids = new Set(books.map((b) => b.id));
+    for (const page of Object.values(siteByHost('library')!.pages)) for (const block of page.blocks) if (block.t === 'widget' && block.name === 'read') expect(ids.has(block.arg!.split(':')[0]), block.arg).toBe(true);
   });
 });
 

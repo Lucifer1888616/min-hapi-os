@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Turn the book PDFs into the reader's JSON and images (src/renderer/public/books/).
+
+    pip install pymupdf
+    python3 scripts/import-books.py <folder holding the PDFs>
+
+A build tool only: nothing here ships with the game. The printed tables of contents and page
+numbers are left out, because the reader has its own contents. Everything else is kept.
+"""
+import json, re, sys, glob, os, collections
+import pymupdf
+
+# id, title, file name contains
+BOOKS = [
+    ('wars1', 'The Pleiadian Wars, Volume 1', 'VOLUME_1_THE_PLEIADIAN'),
+    ('wars2', 'The Pleiadian Wars, Volume 2', 'VOLUME_2_THE_PLEIADIAN'),
+    ('wars3', 'The Pleiadian Wars, Volume 3', 'VOLUME_3_THE_PLEIADIAN'),
+    ('regression', 'Anātmanic Divine Regression', 'DIVINE_REGRESSION'),
+    ('middle', 'The Middle Way of Emptiness', 'Middle_Way'),
+    ('usthem', 'The Lie of “Us Versus Them”', 'Us_Versus'),
+    ('antilogos', 'Against the Anti-Logos System', 'Anti-Logos'),
+    ('commons', 'The Commons of the Logos', 'Commons'),
+    ('karmic', 'Karmic Forms in the Personal Planet', 'Karmic'),
+    ('madness', 'The Accusation of Madness', 'Madness'),
+    ('applause', 'The Applause-Seeking NPC', 'Applause'),
+    ('castrated', 'Spiritually Castrated', 'Castrated'),
+    ('open', 'The Open Circle of Krishna', 'Open_Circle'),
+    ('devotional', 'The Devotional Face of Emptiness', 'Devotional_Face'),
+    ('vs1', 'Vishnu and Shiva: Two Gods, Neither Two Nor One, Volume 1', 'VOLUME_1_VISHNU'),
+    ('vs2', 'Vishnu and Shiva: Two Gods, Neither Two Nor One, Volume 2', 'VOLUME_2_VISHNU'),
+]
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'renderer', 'public', 'books')
+
+clean = lambda s: re.sub(r'\s+', ' ', s.replace('\u200b', '')).strip()
+norm = lambda s: re.sub(r'[\W_]+', '', s).lower()
+is_contents = lambda text: len(re.findall(r'\.{6,}', text)) >= 3
+
+
+def page_lines(page):
+    out, images = [], []
+    for block in page.get_text('dict', flags=pymupdf.TEXT_PRESERVE_WHITESPACE | pymupdf.TEXT_PRESERVE_IMAGES)['blocks']:
+        if block['type'] == 1:
+            images.append(block)
+            continue
+        for line in block['lines']:
+            spans = line['spans']
+            raw = ''.join(s['text'] for s in spans)
+            if not clean(raw):
+                continue
+            x0, y0, x1, y1 = line['bbox']
+            out.append(dict(raw=raw, x0=x0, y0=y0, x1=x1, y1=y1, size=round(max(s['size'] for s in spans if s['text'].strip()), 1)))
+    out.sort(key=lambda l: (round(l['y0']), l['x0']))
+    # drop the page number
+    out = [l for l in out if not (re.fullmatch(r'\s*\d{1,4}\s*', l['raw']) and l['y0'] > page.rect.height * 0.8)]
+    return out, images
+
+
+def kind_of(line, text):
+    if line['size'] >= 19: return 'h1'
+    if line['size'] >= 15: return 'h2'
+    if line['size'] >= 12.4: return 'h3'
+    if re.match(r'^[●•○▪]', text): return 'li'
+    if line['x0'] >= 95: return 'quote'
+    return 'p'
+
+
+def join(a, b):
+    """Lines keep their trailing space when the wrap fell between words. A trailing zero-width space
+    marks a deliberate line break and never reaches here."""
+    if a.endswith((' ', '-', '—', '/')) or b.startswith(' '):
+        return a + b
+    return a + ' ' + b
+
+
+def convert(path, bid, title):
+    doc = pymupdf.open(path)
+    items = []  # dict(kind, text | rows | file, page)
+    skipped = set()
+    os.makedirs(OUT, exist_ok=True)
+    pics = 0
+    for pno, page in enumerate(doc):
+        if is_contents(page.get_text()):
+            skipped.add(pno)
+            continue
+        lines, images = page_lines(page)
+        tables = page.find_tables().tables
+        rows_at = []
+        for t in tables:
+            box = pymupdf.Rect(t.bbox)
+            inside = [l for l in lines if box.contains(pymupdf.Point((l['x0'] + l['x1']) / 2, (l['y0'] + l['y1']) / 2))]
+            rows = []
+            used = set()
+            for row in t.rows:
+                cells = []
+                for cell in row.cells:
+                    text = ''
+                    if cell:
+                        r = pymupdf.Rect(cell)
+                        for i, l in enumerate(inside):
+                            if i not in used and r.contains(pymupdf.Point((l['x0'] + l['x1']) / 2, (l['y0'] + l['y1']) / 2)):
+                                if text and not text.endswith((' ', '-')) and l['raw'][:1].isupper(): text += ' '
+                                text += l['raw']
+                                used.add(i)
+                    cells.append(clean(text))
+                if any(cells): rows.append(cells)
+            if not rows: continue
+            claimed = [inside[i] for i in used]
+            lines = [l for l in lines if l not in claimed]
+            rows_at.append((box.y0, dict(kind='table', rows=rows, page=pno)))
+        for img in images:
+            info_w, info_h = img['width'], img['height']
+            if info_w < 200 or info_h < 200: continue
+            # render what the page shows, so transparency and masks come out as printed
+            clip = pymupdf.Rect(img['bbox']) & page.rect
+            pix = page.get_pixmap(clip=clip, dpi=int(min(190, 1100 * 72 / max(clip.width, clip.height))), alpha=False)
+            pics += 1
+            name = f'{bid}-{pics}.jpg'
+            pix.save(os.path.join(OUT, name), jpg_quality=78)
+            rows_at.append((img['bbox'][1], dict(kind='img', file=name, page=pno)))
+        rows_at.sort(key=lambda r: r[0])
+        prev = None
+        first = True
+        for line in lines:
+            while rows_at and rows_at[0][0] <= line['y0']:
+                items.append(rows_at.pop(0)[1]); prev = None
+            text = clean(line['raw'])
+            kind = kind_of(line, text)
+            last = items[-1] if items else None
+            same = False
+            if prev is not None and last and 'raw' in last:
+                gap = line['y0'] - prev['y1']
+                heading = kind.startswith('h')
+                if gap < 8 and abs(line['size'] - prev['size']) < 0.6:
+                    same = (last['kind'] == kind and (heading or abs(line['x0'] - prev['x0']) < 14)) or (last['kind'] == 'li' and kind in ('p', 'quote') and line['x0'] > prev['x0'] - 2)
+            elif first and last and 'raw' in last and last['kind'] == kind and kind in ('p', 'quote', 'li') and last['page'] == pno - 1:
+                # a paragraph running over a page break
+                same = not re.search(r'[.!?:”"’)]\s*$', last['raw']) and (text[0].islower() or last['x1'] > 300)
+            # a zero-width space ends a line the author broke on purpose
+            if same and last['raw'].rstrip(' ').endswith('\u200b') and not last['kind'].startswith('h'):
+                same = False
+            if same:
+                last['raw'] = join(last['raw'], line['raw']); last['x1'] = line['x1']; last['page'] = pno
+            else:
+                items.append(dict(kind=kind, raw=line['raw'], x1=line['x1'], page=pno, start=pno))
+            prev = line
+            first = False
+        items.extend(r[1] for r in rows_at)
+    for it in items:
+        if 'raw' in it:
+            it['text'] = clean(it['raw'])
+            if it['kind'] == 'li': it['text'] = re.sub(r'^[●•○▪]\s*', '', it['text'])
+
+    # split into sections along the PDF's own outline
+    cuts = {}
+    for level, name, page in doc.get_toc():
+        name = clean(name)
+        if not name or level > 2 or page - 1 in skipped: continue
+        want = norm(name)
+        at = None
+        for i, it in enumerate(items):
+            if it.get('start', it['page']) < page - 1: continue
+            if it.get('start', it['page']) > page: break
+            have = norm(it.get('text', ''))
+            if have and it['kind'].startswith('h') and (have.startswith(want[:40]) or want.startswith(have[:40])):
+                at = i; break
+        if at is None:
+            at = next((i for i, it in enumerate(items) if it.get('start', it['page']) >= page - 1), None)
+        if at is not None and at not in cuts:
+            cuts[at] = (name, level)
+    cuts.setdefault(0, (title, 1))
+    order = sorted(cuts)
+    sections = []
+    for n, i in enumerate(order):
+        body = items[i:order[n + 1] if n + 1 < len(order) else len(items)]
+        blocks = [['img', it['file']] if it['kind'] == 'img' else ['table', it['rows']] if it['kind'] == 'table' else [it['kind'], it['text']] for it in body]
+        if blocks: sections.append(dict(title=cuts[i][0], level=cuts[i][1], blocks=blocks))
+
+    # completeness: every letter and digit outside contents pages and page numbers must be present
+    want = collections.Counter()
+    for pno, page in enumerate(doc):
+        if pno in skipped: continue
+        lines, _ = page_lines(page)
+        for l in lines: want.update(c for c in norm(l['raw']))
+    have = collections.Counter()
+    for s in sections:
+        for k, v in s['blocks']:
+            if k == 'table': have.update(c for row in v for cell in row for c in norm(cell))
+            elif k != 'img': have.update(c for c in norm(v))
+    bulletless = sum((want - have).values()), sum((have - want).values())
+    words = sum(len(v.split()) if isinstance(v, str) else sum(len(c.split()) for r in v for c in r) for s in sections for k, v in s['blocks'] if k != 'img')
+    json.dump(dict(id=bid, title=title, sections=sections), open(os.path.join(OUT, f'{bid}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(f'{bid:11} pages {doc.page_count:4} contents-pages {len(skipped):3} sections {len(sections):4} words {words:6} images {pics} missing {bulletless[0]} extra {bulletless[1]}')
+    return dict(id=bid, title=title, words=words, sections=len(sections))
+
+
+def main(folder):
+    index = []
+    for bid, title, part in BOOKS:
+        found = glob.glob(os.path.join(folder, f'*{part}*.pdf'))
+        if len(found) != 1: sys.exit(f'expected one PDF matching {part}, found {len(found)}')
+        index.append(convert(found[0], bid, title))
+    json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2: sys.exit(__doc__)
+    main(sys.argv[1])

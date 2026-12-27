@@ -13,7 +13,7 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = { theme: 'emerald', wallpaper: 'grid', crt: false, sound: true, volume: 0.5, animations: true, offline: false, adblock: false, search: 'duckduckgo', homepage: 'logos://commonwealth', lowPower: false };
 
 /** Things the citizen has made or collected on the LogosNet. */
-export interface Social { posts: Record<string, string[]>; lamps: number; vote: string | null; downloads: string[]; }
+export interface Social { posts: Record<string, string[]>; lamps: number; vote: string | null; downloads: string[]; /** Where each book was left open. */ reading: Record<string, number>; lastBook: string | null; textSize: number; }
 
 export interface Win { id: string; app: string; x: number; y: number; w: number; h: number; z: number; min: boolean; max: boolean; arg?: string; argSeq: number; }
 export interface Toast extends Notice { id: number; at: number; }
@@ -33,7 +33,7 @@ export interface State {
   dragging: boolean;
 }
 
-let state: State = { ready: false, registered: false, game: newGame(), settings: DEFAULT_SETTINGS, social: { posts: {}, lamps: 0, vote: null, downloads: [] }, docs: [], windows: [], toasts: [], log: [], unseen: 0, webVisible: false, dragging: false };
+let state: State = { ready: false, registered: false, game: newGame(), settings: DEFAULT_SETTINGS, social: { posts: {}, lamps: 0, vote: null, downloads: [], reading: {}, lastBook: null, textSize: 15 }, docs: [], windows: [], toasts: [], log: [], unseen: 0, webVisible: false, dragging: false };
 const listeners = new Set<() => void>();
 export const getState = (): State => state;
 export function set(patch: Partial<State>): void {

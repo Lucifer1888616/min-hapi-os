@@ -16,6 +16,7 @@ export const APPS: AppDef[] = [
   { id: 'messenger', title: 'Commonwealth Messenger', size: [700, 520], desktop: true, load: from(comms, 'Messenger') },
   { id: 'temple', title: 'Min-Hapi Temple', size: [780, 580], desktop: true, load: from(library, 'Temple') },
   { id: 'encyclopedia', title: 'Monad Encyclopedia', size: [800, 540], desktop: true, load: from(library, 'Encyclopedia') },
+  { id: 'reader', title: 'Commonwealth Library', size: [940, 620], desktop: true, load: from(() => import('./Reader'), 'Reader') },
   { id: 'explorer', title: 'Commonwealth Explorer', size: [720, 480], desktop: true, load: from(system, 'Explorer') },
   { id: 'terminal', title: 'Logos Terminal', size: [700, 440], desktop: true, load: from(system, 'Terminal') },
   { id: 'player', title: 'HapiPlayer', size: [560, 480], desktop: true, load: from(() => import('./Player'), 'Player') },

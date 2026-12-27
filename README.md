@@ -11,14 +11,14 @@ games. It runs as an ordinary application on Linux; it does not replace or modif
 **Debian package (recommended):**
 
 ```bash
-sudo apt install ./min-hapi-os-1.2.0-amd64.deb
+sudo apt install ./min-hapi-os-1.3.0-amd64.deb
 ```
 
 **AppImage:**
 
 ```bash
-chmod +x min-hapi-os-1.2.0-x86_64.AppImage
-./min-hapi-os-1.2.0-x86_64.AppImage
+chmod +x min-hapi-os-1.3.0-x86_64.AppImage
+./min-hapi-os-1.3.0-x86_64.AppImage
 ```
 
 AppImages usually need FUSE 2 (`sudo apt install libfuse2t64`, or `libfuse2` on older releases),
@@ -48,6 +48,7 @@ npm run typecheck
 npm test             # unit tests
 npm run e2e          # drive the real app (needs a display; on a server: xvfb-run -a npm run e2e)
 npm run dist         # AppImage and .deb in release/
+python3 scripts/import-books.py <pdf folder>   # rebuild the in-game books (needs pymupdf)
 npm run licenses     # regenerate THIRD_PARTY_LICENSES.txt after changing bundled libraries
 ```
 

@@ -203,6 +203,31 @@ try {
     await open('encyclopedia'); await page.click('[data-article="personalplanet"]'); await text('Draws on Karmic Forms'); await close('encyclopedia');
   });
 
+  await step('every book can be read in full', async () => {
+    await go('logos://library/regression'); await page.click('[data-read="regression"]'); await see('.window[data-app="reader"] .booktext img');
+    const win = page.locator('.window[data-app="reader"]');
+    const ids = await win.locator('[aria-label="Book"] option').evaluateAll((o) => o.map((x) => x.value));
+    assert.equal(ids.length, 16);
+    for (const id of ids) {
+      await win.locator('[aria-label="Book"]').selectOption(id);
+      await until(async () => (await win.locator('.toc [data-section]').count()) > 10 && (await win.locator('.booktext [data-block]').count()) > 0, id);
+      const last = (await win.locator('.toc [data-section]').count()) - 1;
+      await win.locator(`[data-section="${last}"]`).click(); await until(async () => (await win.locator('.booktext [data-block]').count()) > 0, `${id} end`);
+      const broken = await page.evaluate(async (id) => {
+        const book = await (await fetch(`books/${id}.json`)).json();
+        const files = book.sections.flatMap((s) => s.blocks).filter((b) => b[0] === 'img').map((b) => b[1]);
+        if (!files.length) return ['no images'];
+        const bad = [];
+        for (const f of files) { const img = new Image(); img.src = `books/${f}`; await img.decode().catch(() => bad.push(f)); }
+        return bad;
+      }, id);
+      assert.deepEqual(broken, [], id);
+    }
+    await win.getByLabel('All books').check(); await win.locator('[aria-label="Search the books"]').fill('You have not discovered the kingdom'); await win.getByRole('button', { name: 'Search' }).click();
+    await win.locator('.hits button').first().click(); await see('.booktext .found'); await shot('14-reader');
+    await win.getByRole('button', { name: 'Next ▶' }).click(); await win.getByLabel('Larger text').click(); await close('reader');
+  });
+
   await step('real browsing in an isolated view', async () => {
     await go(base);
     await until(async () => (await views()).some((v) => v.visible && v.url.startsWith(base) && v.bounds.width > 300), 'visible web view');
@@ -285,7 +310,7 @@ try {
   });
 
   await step('every application opens', async () => {
-    for (const id of ['mail', 'messenger', 'temple', 'encyclopedia', 'explorer', 'terminal', 'player', 'starmap', 'market', 'arcade', 'journal', 'chronicle', 'weaver', 'settings']) {
+    for (const id of ['mail', 'messenger', 'temple', 'encyclopedia', 'reader', 'explorer', 'terminal', 'player', 'starmap', 'market', 'arcade', 'journal', 'chronicle', 'weaver', 'settings']) {
       await open(id); await page.waitForTimeout(150);
       assert.equal(await page.getByText('This application stopped').count(), 0, id);
       await shot(`app-${id}`);
@@ -345,6 +370,8 @@ try {
     assert.ok(saved.docs.some((d) => d.body === 'The cup and the river.'));
     assert.equal(saved.social.posts.lost[0], 'Seven here too.');
     assert.equal(saved.settings.theme, 'lapis');
+    assert.equal(saved.social.textSize, 16);
+    assert.ok(saved.social.lastBook && saved.social.reading[saved.social.lastBook] > 0, 'reading place kept');
   });
 
   await step('the application contacts nothing on its own', async () => {

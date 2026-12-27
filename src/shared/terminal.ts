@@ -38,7 +38,7 @@ const HELP = [
   'connect <host> · scan <node> · query <word>', 'verify <file>        check a log\'s checksums', 'decrypt <file> <key>', 'mount <name>         attach a restored interface',
   'open <app>           start a desktop application', 'clear',
 ];
-const APPS = ['navigator', 'mail', 'messenger', 'temple', 'encyclopedia', 'explorer', 'terminal', 'player', 'starmap', 'market', 'arcade', 'journal', 'chronicle', 'settings', 'weaver'];
+const APPS = ['navigator', 'reader', 'mail', 'messenger', 'temple', 'encyclopedia', 'explorer', 'terminal', 'player', 'starmap', 'market', 'arcade', 'journal', 'chronicle', 'settings', 'weaver'];
 const HOSTS: Record<string, number> = { commonwealth: 4, minhapi: 7, hyperborea: 49, 'agartha.deep': 700, saturn: 1290 };
 
 export function run(line: string, ctx: TermContext): TermResult {

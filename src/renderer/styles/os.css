@@ -192,3 +192,16 @@ video { width:100%; max-height:260px; background:#000; } audio { width:100%; mar
 @media (prefers-reduced-motion: reduce) { .ticker span { animation:none; padding-left:8px; white-space:normal; } }
 .jar span { min-width:120px; }
 .site label.row { margin:6px 0; }
+
+.reader-app .list { width:250px; display:flex; flex-direction:column; gap:5px; }
+.reader-app .list select { width:100%; } .reader-app .list form { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.toc { flex:1; overflow:auto; min-height:80px; } .toc button.l2 { padding-left:18px; font-size:12px; }
+.bookside { flex:1; display:flex; flex-direction:column; min-width:0; } .booknav { padding:4px 8px; background:var(--panel2); }
+.booktext { line-height:1.65; font-family:"DejaVu Serif", Georgia, serif; }
+.booktext > * { max-width:42em; margin-left:auto; margin-right:auto; }
+.booktext p, .booktext blockquote { margin-top:.7em; margin-bottom:.7em; }
+.booktext blockquote { border-left:3px solid var(--gold); padding-left:14px; }
+.booktext p.bullet { padding-left:1.4em; text-indent:-1em; } .booktext p.bullet::before { content:"• "; color:var(--gold); }
+.booktext img { display:block; max-width:min(100%, 28em); background:#fff; border:2px solid var(--gold); margin-top:10px; margin-bottom:10px; }
+.booktext table { border-collapse:collapse; width:100%; } .booktext td { border:1px solid #8886; padding:4px 8px; vertical-align:top; }
+.booktext .found { background:#d9ab3338; outline:2px solid var(--gold); }

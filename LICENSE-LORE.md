@@ -16,4 +16,8 @@ Kingdoms of Min-Hapi*, and from these books by the same author: *Anātmanic Divi
 **Changes made:** the universe is extended with MIN-HAPI OS, the LogosNet, the campaign
 *The Seventh Terminal* and new characters. See `docs/CANON.md`.
 
-This licence covers the fiction. It does not licence the program code.
+The full text and illustrations of these books are included, unchanged apart from layout, in
+`src/renderer/public/books/` under the same licence. Passages they quote from other works remain
+those works' own.
+
+This licence covers the books and the fiction. It does not licence the program code.

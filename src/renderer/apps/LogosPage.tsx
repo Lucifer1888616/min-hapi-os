@@ -11,6 +11,7 @@ import { playMusic, sfx, stopMusic, nowPlaying, STATIONS } from '../audio/sound'
 import { commit, getState, know, setSocial, useStore } from '../store';
 import { Inference, MiddleWay, Perspectives, Reflect, Triad, Wardens } from './frameworkWidgets';
 import { MarketStalls } from './MarketStalls';
+import { launch } from './registry';
 
 export type Go = (url: string) => void;
 
@@ -239,6 +240,7 @@ function Widget({ name, arg, go }: { name: string; arg?: string; go: Go }) {
     );
     case 'market': return <MarketStalls />;
     case 'waterclock': return <WaterClock />;
+    case 'read': { const [id, label] = arg!.split(':'); return <button data-read={id} onClick={() => launch('reader', id)}>📖 {label}</button>; }
     case 'reflect': return <Reflect key={arg} book={arg!} />;
     case 'perspectives': return <Perspectives />;
     case 'middleway': return <MiddleWay />;

@@ -102,6 +102,7 @@ const ICONS: Record<string, React.ReactNode> = {
   messenger: <><path d="M4 6h18v13H12l-5 5v-5H4z" /><path d="M24 12h4v12h-3v4l-4-4h-8" /></>,
   temple: <><circle cx="16" cy="9" r="5" /><path d="M16 14v15M7 18h18" /></>,
   encyclopedia: <><path d="M16 8C12 5 7 5 4 7v19c3-2 8-2 12 1 4-3 9-3 12-1V7c-3-2-8-2-12 1v19" /></>,
+  reader: <><path d="M6 6h5v21H6zM13 6h5v21h-5z" /><path d="M21 7l5-1 3 20-5 1z" /><path d="M6 11h5M13 11h5" /></>,
   explorer: <><path d="M3 8h10l3 4h13v15H3z" /><path d="M3 14h26" /></>,
   terminal: <><rect x="3" y="6" width="26" height="20" rx="2" /><path d="M8 12l5 4-5 4M16 21h8" /></>,
   player: <><circle cx="16" cy="16" r="12" /><path d="M13 11l9 5-9 5z" /></>,

@@ -58,3 +58,9 @@ Devotional Face of Emptiness. Read in part: The Applause-Seeking NPC and The Com
 
 New and for review: the practice sorters' sentences, the two signs seen through three lives,
 the conversations of Vex-19 and Nefret, and Captain Aneth's letter.
+
+## Full texts (added in 1.3)
+
+All sixteen volumes are in the Commonwealth Library application, including the authors' notes.
+The printed contents pages and page numbers are left out. The sources are copied, not edited;
+layout (line breaks, some tables) may differ from the PDFs.
