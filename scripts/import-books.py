@@ -52,6 +52,22 @@ BOOKS = [
     ('hylic', 'NPC-Hylic Consciousness and the Matrix of Forgetfulness', 'NPC-Hylic'),
     ('disgustism', 'Ontological Disgustism', 'DISGUSTISM'),
     ('servants', 'Servants of the Matrix', 'Servants_of_the_Matrix'),
+    ('feeling', 'The Commonwealth of Feeling', 'COMMONWEALTH_OF_FEELING'),
+    ('mmanifesto', 'The Manifesto of the Middle Way', 'Manifesto_of_the_Middle_Way'),
+    ('heaven1', 'The Middle Heaven, Volume I', 'Middle_Heaven_VOLUME_I_of'),
+    ('heaven2', 'The Middle Heaven, Volume II', 'Middle_Heaven_VOLUME_II_of'),
+    ('heaven3', 'The Middle Heaven, Volume III', 'Middle_Heaven_VOLUME_III_'),
+    ('mway1', 'The Middle Way of Moshe Reed, Volume I', 'Way_of_Moshe_Reed_VOLUME_I_'),
+    ('mway2', 'The Middle Way of Moshe Reed, Volume II', 'Way_of_Moshe_Reed_VOLUME_II_'),
+    ('openhand', 'The Open Hand', 'The_Open_Hand'),
+    ('openmiddle1', 'The Open Middle, Volume I', r'Open_Middle_VOLUME_I\.'),
+    ('openmiddle2', 'The Open Middle, Volume II', r'Open_Middle_VOLUME_II\.'),
+    ('origin1', 'The Origin of the Moshe Reed Philosophy, Volume I', r'ORIGIN_OF_THE_MOSHE_REED_PHILOSOPHY_VOLUME_I\.'),
+    ('origin2', 'The Origin of the Moshe Reed Philosophy, Volume II', r'ORIGIN_OF_THE_MOSHE_REED_PHILOSOPHY_VOLUME_II\.'),
+    ('philosophy1', 'The Philosophy of Moshe Reed, Volume I', r'The_Philosophy_of_Moshe_Reed_VOLUME_I\.'),
+    ('philosophy2', 'The Philosophy of Moshe Reed, Volume II', r'The_Philosophy_of_Moshe_Reed_VOLUME_II\.'),
+    ('manypref', 'The Preference for the Many', 'Preference_for_the_Many'),
+    ('tiamat', 'The Scripture of Tiamat and Absu', 'TIAMAT AND ABSU'),
 ]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'renderer', 'public', 'books')
 

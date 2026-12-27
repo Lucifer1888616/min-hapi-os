@@ -61,7 +61,7 @@ the conversations of Vex-19 and Nefret, and Captain Aneth's letter.
 
 ## Full texts (added in 1.3)
 
-All thirty-nine volumes are in the Commonwealth Library application, including the authors' notes.
+All fifty-five volumes are in the Commonwealth Library application, including the authors' notes.
 The printed contents pages and page numbers are left out. The sources are copied, not edited;
 layout (line breaks, some tables) may differ from the PDFs.
 
@@ -74,3 +74,7 @@ part of Commonwealth lore: no mission, ending or encyclopedia entry asks the pla
 
 In the Library, with shelf pages; not woven into missions or the encyclopedia. *Min-Hapiism: The Book of
 the Green Silence* describes the Goddess herself; reconciling the game's Temple with it is still to do.
+
+## Sixteen further volumes (added in 1.6)
+
+In the Library, with shelf pages; not woven into missions or the encyclopedia.

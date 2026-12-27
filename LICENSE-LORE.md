@@ -13,7 +13,10 @@ Idealism* (2 volumes), *The Reedian National Anarchism Manifesto* and *The Sapph
 (2 parts), *Beyond Ātman* (2 volumes), *Awakening in the Ordinary*, *Beyond Blood and Nation*, *Beyond Labels*,
 *Beyond the NPC Meme*, *Capitalism as Antichrist System* (4 parts), *Magick Within a World of Conditions*,
 *Min-Hapiism: The Book of the Green Silence*, *Nothing Fixed, Nothing Meaningless*, *NPC-Hylic Consciousness*,
-*Ontological Disgustism* and *Servants of the Matrix*. They are licensed under the
+*Ontological Disgustism*, *Servants of the Matrix*, *The Commonwealth of Feeling*, *The Manifesto of the Middle Way*,
+*The Middle Heaven* (3 volumes), *The Middle Way of Moshe Reed* (2 volumes), *The Open Hand*, *The Open Middle*
+(2 volumes), *The Origin of the Moshe Reed Philosophy* (2 volumes), *The Philosophy of Moshe Reed* (2 volumes),
+*The Preference for the Many* and *The Scripture of Tiamat and Absu*. They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.

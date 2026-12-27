@@ -207,7 +207,7 @@ try {
     await go('logos://library/regression'); await page.click('[data-read="regression"]'); await see('.window[data-app="reader"] .booktext img');
     const win = page.locator('.window[data-app="reader"]');
     const ids = await win.locator('[aria-label="Book"] option').evaluateAll((o) => o.map((x) => x.value));
-    assert.equal(ids.length, 39);
+    assert.equal(ids.length, 55);
     for (const id of ids) {
       await win.locator('[aria-label="Book"]').selectOption(id);
       await until(async () => (await win.locator('.toc [data-section]').count()) > 10 && (await win.locator('.booktext [data-block]').count()) > 0, id);

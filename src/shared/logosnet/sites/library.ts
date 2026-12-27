@@ -1,7 +1,7 @@
 import { BOOKS } from '../../content/library';
 import { type Page, type Site, h, p, q, ul, table, art, widget } from '../types';
 
-const VOLUMES: Record<string, string[]> = { wars: ['wars1', 'wars2', 'wars3'], vishnushiva: ['vs1', 'vs2'], sapphire: ['sapphire1', 'sapphire2'], idealism: ['idealism1', 'idealism2'], atman: ['atman1', 'atman2'], antichrist: ['antichrist1', 'antichrist2', 'antichrist3', 'antichrist4'] };
+const VOLUMES: Record<string, string[]> = { wars: ['wars1', 'wars2', 'wars3'], vishnushiva: ['vs1', 'vs2'], sapphire: ['sapphire1', 'sapphire2'], idealism: ['idealism1', 'idealism2'], atman: ['atman1', 'atman2'], antichrist: ['antichrist1', 'antichrist2', 'antichrist3', 'antichrist4'], mway: ['mway1', 'mway2'], origin: ['origin1', 'origin2'], philosophy: ['philosophy1', 'philosophy2'], openmiddle: ['openmiddle1', 'openmiddle2'], heaven: ['heaven1', 'heaven2', 'heaven3'] };
 const fullText = (id: string) => { const ids = VOLUMES[id] ?? [id]; return ids.map((v, i) => widget('read', `${v}:${ids.length > 1 ? `Read volume ${i + 1} in full` : 'Read the book in full'}`)); };
 
 const bookPages: Record<string, Page> = Object.fromEntries(BOOKS.map((b) => [b.id, { title: b.title, blocks: [
