@@ -2,12 +2,13 @@
 """Turn the book PDFs into the reader's JSON and images (src/renderer/public/books/).
 
     pip install pymupdf
+Books already converted are kept, so only new ones need their PDF; --all converts everything again.
     python3 scripts/import-books.py <folder holding the PDFs> [more folders...]
 
 A build tool only: nothing here ships with the game. The printed tables of contents and page
 numbers are left out, because the reader has its own contents. Everything else is kept.
 """
-import json, re, sys, glob, os, collections
+import json, re, sys, glob, os, collections, concurrent.futures
 import pymupdf
 
 # id, title, pattern the file name matches
@@ -35,6 +36,22 @@ BOOKS = [
     ('national', 'The Reedian National Anarchism Manifesto', 'NATIONAL[ _]ANARCHISM'),
     ('sapphire1', 'The Sapphire Commonwealth, Part 1', 'Sapphire[ _]Commonwealth[ _]Part[ _]1'),
     ('sapphire2', 'The Sapphire Commonwealth, Part 2', 'Sapphire[ _]Commonwealth[ _]Part[ _]2'),
+    ('atman1', 'Beyond Ātman, Volume I', r'tman_VOLUME_I\.'),
+    ('atman2', 'Beyond Ātman, Volume II', r'tman_VOLUME_II\.'),
+    ('ordinary', 'Awakening in the Ordinary', 'Awakening_in_the_Ordinary'),
+    ('blood', 'Beyond Blood and Nation', 'Blood_and_Nation'),
+    ('labels', 'Beyond Labels: Sexuality, Impermanence, and Freedom from Clinging', 'Beyond_Labels'),
+    ('npcmeme', 'Beyond the NPC Meme', 'BEYOND_THE_NPC'),
+    ('antichrist1', 'Capitalism as Antichrist System, Part 1', 'Antichrist_System_PART_1'),
+    ('antichrist2', 'Capitalism as Antichrist System, Part 2', 'Antichrist_System_PART_2'),
+    ('antichrist3', 'Capitalism as Antichrist System, Part 3', 'Antichrist_System_PART_3'),
+    ('antichrist4', 'Capitalism as Antichrist System, Part 4', 'Antichrist_System_PART_4'),
+    ('magick', 'Magick Within a World of Conditions', 'MAGICK'),
+    ('minhapiism', 'Min-Hapiism: The Book of the Green Silence', 'Green_Silence'),
+    ('nothingfixed', 'Nothing Fixed, Nothing Meaningless', 'Nothing_Fixed'),
+    ('hylic', 'NPC-Hylic Consciousness and the Matrix of Forgetfulness', 'NPC-Hylic'),
+    ('disgustism', 'Ontological Disgustism', 'DISGUSTISM'),
+    ('servants', 'Servants of the Matrix', 'Servants_of_the_Matrix'),
 ]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'renderer', 'public', 'books')
 
@@ -126,7 +143,8 @@ def convert(path, bid, title):
             skipped.add(pno)
             continue
         lines, images = page_lines(page)
-        tables = page.find_tables().tables
+        # tables are drawn with rules, so a page without drawings cannot hold one
+        tables = page.find_tables().tables if page.get_drawings() else []
         rows_at = []
         for t in tables:
             box = pymupdf.Rect(t.bbox)
@@ -238,16 +256,26 @@ def convert(path, bid, title):
     return dict(id=bid, title=title, words=words, sections=len(sections))
 
 
-def main(folders):
+def main(folders, again):
     pdfs = [f for folder in folders for f in glob.glob(os.path.join(folder, '*.pdf'))]
-    index = []
+    todo = []
     for bid, title, part in BOOKS:
+        if not again and os.path.exists(os.path.join(OUT, f'{bid}.json')): continue
         found = [f for f in pdfs if re.search(part, os.path.basename(f))]
         if len(found) != 1: sys.exit(f'expected one PDF matching {part}, found {len(found)}')
-        index.append(convert(found[0], bid, title))
-    json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False)
+        todo.append((found[0], bid, title))
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        for job in [pool.submit(convert, *t) for t in todo]: job.result()
+    index = []
+    for bid, title, _ in BOOKS:
+        with open(os.path.join(OUT, f'{bid}.json')) as f: book = json.load(f)
+        words = sum(len(v.split()) if isinstance(v, str) else sum(len(c.split()) for r in v for c in r)
+                    for x in book['sections'] for k, v in x['blocks'] if k != 'img')
+        index.append(dict(id=bid, title=title, words=words, sections=len(book['sections'])))
+    with open(os.path.join(OUT, 'index.json'), 'w') as f: json.dump(index, f, ensure_ascii=False)
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2: sys.exit(__doc__)
-    main(sys.argv[1:])
+    folders = [a for a in sys.argv[1:] if a != '--all']
+    if not folders: sys.exit(__doc__)
+    main(folders, '--all' in sys.argv)

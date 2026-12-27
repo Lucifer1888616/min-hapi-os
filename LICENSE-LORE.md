@@ -10,7 +10,10 @@ Kingdoms of Min-Hapi*, and from these books by the same author: *Anātmanic Divi
 *The Devotional Face of Emptiness* and *Vishnu and Shiva: Two Gods, Neither Two Nor One*
 (2 volumes), *Against Capitalism*, *The Commugnostic Manifesto*, *The Manifesto of Spiritual Revolutionary
 Idealism* (2 volumes), *The Reedian National Anarchism Manifesto* and *The Sapphire Commonwealth*
-(2 parts). They are licensed under the
+(2 parts), *Beyond Ātman* (2 volumes), *Awakening in the Ordinary*, *Beyond Blood and Nation*, *Beyond Labels*,
+*Beyond the NPC Meme*, *Capitalism as Antichrist System* (4 parts), *Magick Within a World of Conditions*,
+*Min-Hapiism: The Book of the Green Silence*, *Nothing Fixed, Nothing Meaningless*, *NPC-Hylic Consciousness*,
+*Ontological Disgustism* and *Servants of the Matrix*. They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.
