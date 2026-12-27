@@ -8,7 +8,9 @@ Kingdoms of Min-Hapi*, and from these books by the same author: *Anātmanic Divi
 *The Commons of the Logos*, *Karmic Forms in the Personal Planet*, *The Accusation of Madness*,
 *The Applause-Seeking NPC*, *Spiritually Castrated*, *The Open Circle of Krishna*,
 *The Devotional Face of Emptiness* and *Vishnu and Shiva: Two Gods, Neither Two Nor One*
-(2 volumes). They are licensed under the
+(2 volumes), *Against Capitalism*, *The Commugnostic Manifesto*, *The Manifesto of Spiritual Revolutionary
+Idealism* (2 volumes), *The Reedian National Anarchism Manifesto* and *The Sapphire Commonwealth*
+(2 parts). They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.

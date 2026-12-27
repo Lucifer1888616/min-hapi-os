@@ -1,7 +1,7 @@
 import { BOOKS } from '../../content/library';
 import { type Page, type Site, h, p, q, ul, table, art, widget } from '../types';
 
-const VOLUMES: Record<string, string[]> = { wars: ['wars1', 'wars2', 'wars3'], vishnushiva: ['vs1', 'vs2'] };
+const VOLUMES: Record<string, string[]> = { wars: ['wars1', 'wars2', 'wars3'], vishnushiva: ['vs1', 'vs2'], sapphire: ['sapphire1', 'sapphire2'], idealism: ['idealism1', 'idealism2'] };
 const fullText = (id: string) => { const ids = VOLUMES[id] ?? [id]; return ids.map((v, i) => widget('read', `${v}:${ids.length > 1 ? `Read volume ${i + 1} in full` : 'Read the book in full'}`)); };
 
 const bookPages: Record<string, Page> = Object.fromEntries(BOOKS.map((b) => [b.id, { title: b.title, blocks: [
@@ -13,7 +13,7 @@ export const library: Site = {
   host: 'library', name: 'The Reed Library', motto: 'A map, not a prison.', skin: 'library', icon: '📚',
   pages: {
     '': { title: 'The Shelf', blocks: [
-      h('The shelf'), p('Every book can be read in full in the Commonwealth Library. These pages are summaries of the books that the Commonwealth’s philosophy draws on. Read, question, and write your own answer. Where a book compares real religious traditions, the comparison is the author’s and not those traditions’ doctrine.'),
+      h('The shelf'), p('Every book can be read in full in the Commonwealth Library. These pages are summaries of the books that the Commonwealth’s philosophy draws on. Read, question, and write your own answer. Where a book compares real religious traditions, the comparison is the author’s and not those traditions’ doctrine. The political manifestos argue the author’s own positions; the Commonwealth requires no one to hold them.'),
       ul(...BOOKS.map((b) => `[${b.title}](logos://library/${b.id})`)),
     ] },
     ...bookPages,

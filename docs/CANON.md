@@ -61,6 +61,11 @@ the conversations of Vex-19 and Nefret, and Captain Aneth's letter.
 
 ## Full texts (added in 1.3)
 
-All sixteen volumes are in the Commonwealth Library application, including the authors' notes.
+All twenty-three volumes are in the Commonwealth Library application, including the authors' notes.
 The printed contents pages and page numbers are left out. The sources are copied, not edited;
 layout (line breaks, some tables) may differ from the PDFs.
+
+## Seven further volumes (added in 1.4)
+
+The political and religious manifestos are in the Library in full, with a shelf page each. They are not
+part of Commonwealth lore: no mission, ending or encyclopedia entry asks the player to agree with them.

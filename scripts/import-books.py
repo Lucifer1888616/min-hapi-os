@@ -2,7 +2,7 @@
 """Turn the book PDFs into the reader's JSON and images (src/renderer/public/books/).
 
     pip install pymupdf
-    python3 scripts/import-books.py <folder holding the PDFs>
+    python3 scripts/import-books.py <folder holding the PDFs> [more folders...]
 
 A build tool only: nothing here ships with the game. The printed tables of contents and page
 numbers are left out, because the reader has its own contents. Everything else is kept.
@@ -10,7 +10,7 @@ numbers are left out, because the reader has its own contents. Everything else i
 import json, re, sys, glob, os, collections
 import pymupdf
 
-# id, title, file name contains
+# id, title, pattern the file name matches
 BOOKS = [
     ('wars1', 'The Pleiadian Wars, Volume 1', 'VOLUME_1_THE_PLEIADIAN'),
     ('wars2', 'The Pleiadian Wars, Volume 2', 'VOLUME_2_THE_PLEIADIAN'),
@@ -28,6 +28,13 @@ BOOKS = [
     ('devotional', 'The Devotional Face of Emptiness', 'Devotional_Face'),
     ('vs1', 'Vishnu and Shiva: Two Gods, Neither Two Nor One, Volume 1', 'VOLUME_1_VISHNU'),
     ('vs2', 'Vishnu and Shiva: Two Gods, Neither Two Nor One, Volume 2', 'VOLUME_2_VISHNU'),
+    ('capitalism', 'Against Capitalism: A Commonwealth Humanist Manifesto', 'Against_Capitalism'),
+    ('commugnostic', 'The Commugnostic Manifesto', 'COMMUGNOSTIC'),
+    ('idealism1', 'The Manifesto of Spiritual Revolutionary Idealism, Volume I', 'Idealism[ _]VOLUME[ _]I[ _]-'),
+    ('idealism2', 'The Manifesto of Spiritual Revolutionary Idealism, Volume II', 'Idealism[ _]VOLUME[ _]II[ _]-'),
+    ('national', 'The Reedian National Anarchism Manifesto', 'NATIONAL[ _]ANARCHISM'),
+    ('sapphire1', 'The Sapphire Commonwealth, Part 1', 'Sapphire[ _]Commonwealth[ _]Part[ _]1'),
+    ('sapphire2', 'The Sapphire Commonwealth, Part 2', 'Sapphire[ _]Commonwealth[ _]Part[ _]2'),
 ]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'renderer', 'public', 'books')
 
@@ -70,6 +77,42 @@ def join(a, b):
     if a.endswith((' ', '-', '—', '/')) or b.startswith(' '):
         return a + b
     return a + ' ' + b
+
+
+def cut_by_headings(items, cuts):
+    """One section per chapter-sized heading; long chapters are divided again at their subheadings."""
+    words = lambda a, b: sum(len(it.get('text', '').split()) for it in items[a:b])
+    def starts(kind):
+        out = []
+        for i, it in enumerate(items):
+            if it['kind'] != kind: continue
+            # headings stacked together (book, chapter) open one section
+            if i and items[i - 1]['kind'].startswith('h'): continue
+            out.append(i)
+        return out
+    def name(i):
+        parts = []
+        while i < len(items) and items[i]['kind'].startswith('h') and len(parts) < 2 and (not parts or items[i]['kind'] == 'h1'):
+            parts.append(items[i]['text']); i += 1
+        # a book banner repeated above each chapter adds nothing to the contents list
+        if len(parts) > 1 and parts[0].startswith('Book '): parts = parts[1:]
+        title = ' · '.join(parts)
+        # chapters divided into named Parts: show which Part this is
+        if i < len(items) and items[i]['kind'] == 'h2' and items[i]['text'].startswith('Part ') and title.startswith('Chapter '):
+            title = f"{title.split(' — ')[0]} · {items[i]['text']}"
+        return title[:120]
+    big = starts('h1')
+    for n, i in enumerate(big):
+        cuts[i] = (name(i), 1)
+    edges = [0] + big + [len(items)]
+    subs = starts('h2')
+    for a, b in zip(edges, edges[1:]):
+        if words(a, b) <= 2500: continue
+        last = a
+        for i in subs:
+            if a < i < b and words(last, i) > 600:
+                cuts[i] = (name(i), 2)
+                last = i
 
 
 def convert(path, bid, title):
@@ -167,6 +210,8 @@ def convert(path, bid, title):
             at = next((i for i, it in enumerate(items) if it.get('start', it['page']) >= page - 1), None)
         if at is not None and at not in cuts:
             cuts[at] = (name, level)
+    if not doc.get_toc():
+        cut_by_headings(items, cuts)
     cuts.setdefault(0, (title, 1))
     order = sorted(cuts)
     sections = []
@@ -193,15 +238,16 @@ def convert(path, bid, title):
     return dict(id=bid, title=title, words=words, sections=len(sections))
 
 
-def main(folder):
+def main(folders):
+    pdfs = [f for folder in folders for f in glob.glob(os.path.join(folder, '*.pdf'))]
     index = []
     for bid, title, part in BOOKS:
-        found = glob.glob(os.path.join(folder, f'*{part}*.pdf'))
+        found = [f for f in pdfs if re.search(part, os.path.basename(f))]
         if len(found) != 1: sys.exit(f'expected one PDF matching {part}, found {len(found)}')
         index.append(convert(found[0], bid, title))
     json.dump(index, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2: sys.exit(__doc__)
-    main(sys.argv[1])
+    if len(sys.argv) < 2: sys.exit(__doc__)
+    main(sys.argv[1:])
