@@ -36,9 +36,11 @@ Odom Revelation*, *The Problem Is Other People* (2 volumes), *The Prophecy of Is
 Purpose of Life*, *The Ratnasambhava Sūtra*, *The Saturn of Forgetfulness*, *The Smiling Archon*, *The Sūtra of
 Compassion Unboundless*, *The Unmoving Mirror*, *The Veil of Soul Healer*, *The Wounded Cosmos*, *Angels, Demons, and the Lordship of Christ* (2 volumes), *Sean of Rural
 Oregon as the Father, Son, and Holy Spirit*, *The Christian Mandala of Christ and the Holy Angels*, *The Difference That
-Does Not Divide*, *The Distance from the Good*, *The Eternal Mystery* (Part 1), *The Garden, the Cross, and the Boundless
+Does Not Divide*, *The Distance from the Good*, *The Eternal Mystery* (2 parts), *The Garden, the Cross, and the Boundless
 River*, *The Ginger Gnostic*, *The Gospel According to Prophet Moshe Reed*, *The Gospel of Jesus the Nazarene* (2
-parts), *The Gospel of the Emptiness*, *The Law of the Victorious Logos* and *The Gospel of Kaelion*. They are licensed under the
+parts), *The Gospel of the Emptiness*, *The Law of the Victorious Logos*, *The Gospel of Kaelion*, *Moshe Reed Thought*, *The Catholicity of the Victorious
+Logos*, *The Eternal Mystery: The Neo-Shamanic Path of Moshe Reed*, *The Glass Vault* (2 parts), *The Knights of the
+Hidden Sun*, *The Throne of the Logos* and *The Crown Beyond Earth*. They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.
@@ -53,7 +55,7 @@ those works' own.
 Part 2 of *The Martiavyūha Sūtra* carries no licence page of its own; the author has stated that it is
 licensed under CC BY-SA 4.0.
 
-**Exception:** Part 2 of *The Eternal Mystery* carries no licence statement of its own. It is included at the
-author's request, © The Logos / Moshe Reed, until the author says how it is licensed.
+Part 2 of *The Eternal Mystery* carries no licence page of its own; the author has stated that it is licensed
+under CC BY-SA 4.0.
 
 This licence covers the books and the fiction. It does not licence the program code.

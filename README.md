@@ -11,14 +11,14 @@ games. It runs as an ordinary application on Linux; it does not replace or modif
 **Debian package (recommended):**
 
 ```bash
-sudo apt install ./min-hapi-os-1.13.0-amd64.deb
+sudo apt install ./min-hapi-os-1.14.0-amd64.deb
 ```
 
 **AppImage:**
 
 ```bash
-chmod +x min-hapi-os-1.13.0-x86_64.AppImage
-./min-hapi-os-1.13.0-x86_64.AppImage
+chmod +x min-hapi-os-1.14.0-x86_64.AppImage
+./min-hapi-os-1.14.0-x86_64.AppImage
 ```
 
 AppImages usually need FUSE 2 (`sudo apt install libfuse2t64`, or `libfuse2` on older releases),
