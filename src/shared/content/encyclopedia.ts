@@ -1,5 +1,6 @@
-export interface Article { id: string; title: string; category: string; body: string[]; see: string[]; /** true when the article draws on the three source volumes */ source: boolean; }
-const a = (id: string, title: string, category: string, source: boolean, see: string[], ...body: string[]): Article => ({ id, title, category, source, see, body });
+import { FRAMEWORK_ARTICLES } from './framework';
+export interface Article { id: string; title: string; category: string; body: string[]; see: string[]; /** The book an article draws on; false for wider or new canon. */ source: string | false; }
+const a = (id: string, title: string, category: string, books: boolean, see: string[], ...body: string[]): Article => ({ id, title, category, source: books && 'The Pleiadian Wars, Volumes 1–3', see, body });
 
 export const ARTICLES: Article[] = [
   a('arising', 'Dependent Origination', 'Philosophy', true, ['emptiness', 'monad'], 'Everything conditioned arises through causes and relationships. People, other species, gods, machines, bodies, worlds, religions, kingdoms, the Monad and the Logos all arise so.', 'To ask what a thing is, on this view, is to ask what it depends on. The answer never ends in one unconditioned item.'),
@@ -24,11 +25,12 @@ export const ARTICLES: Article[] = [
 ];
 ARTICLES.push(
   a('aelion', 'Aelion Vaelor', 'Peoples', true, ['radiant', 'wars'], 'A Pleiadian of Alcyone, commander of Seraph Wing and the principal warrior of the Pleiadian Wars, trained under Kaelen Astravar.', 'He defended Earth, defeated Warmaster Varkhul and took part in the last confrontation with Samael, then gradually left military service for the gardens of Taygeta.'),
-  a('seraya', 'Seraya Elanthir', 'Peoples', true, ['throne7', 'regression'], 'A relational physicist and philosopher of Maia who reconstructed the Forbidden Equation and helped restore the ancient Seventh Interface.', 'She rejected both the assumption that physical reality is all there is and the hasty conclusion that all of it is a simulation.'),
   a('nharzetha', "Nhar'Zetha", 'Peoples', true, ['empire', 'cube'], 'An amphibinoid priestess turned engineer, archivist and reformer.', 'She recovered fragments of the Yaldara Protocol and opposed the priesthood beside Sethrak.'),
   a('pale', 'The Pale Architect', 'Peoples', true, ['mantid'], 'An ancient Mantid who worked on artificial environments and later opposed their exploitation.', 'It acknowledged its failure to prevent oppressive institutions, and afterwards worked for disclosure and reform.'),
   a('radiant', 'The Order of the Radiant Path', 'Societies', true, ['stars', 'aelion'], 'A Pleiadian order of contemplative education, inquiry, discipline and protective service, about 5.1 million years old at the war.', 'Force is defensive, proportionate and used after peaceful means.'),
   a('current', 'The Way of the Open Current', 'Religion', true, ['empire', 'logos'], 'A contemplative tradition of the amphibinoids, older in spirit than the empire that claimed to speak for them.', 'The Priesthood of Samael persecuted it.'),
 );
+
+ARTICLES.push(...FRAMEWORK_ARTICLES);
 
 export const articleById = (id: string) => ARTICLES.find((x) => x.id === id);

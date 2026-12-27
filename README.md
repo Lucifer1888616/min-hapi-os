@@ -11,14 +11,14 @@ games. It runs as an ordinary application on Linux; it does not replace or modif
 **Debian package (recommended):**
 
 ```bash
-sudo apt install ./min-hapi-os-1.1.0-amd64.deb
+sudo apt install ./min-hapi-os-1.2.0-amd64.deb
 ```
 
 **AppImage:**
 
 ```bash
-chmod +x min-hapi-os-1.1.0-x86_64.AppImage
-./min-hapi-os-1.1.0-x86_64.AppImage
+chmod +x min-hapi-os-1.2.0-x86_64.AppImage
+./min-hapi-os-1.2.0-x86_64.AppImage
 ```
 
 AppImages usually need FUSE 2 (`sudo apt install libfuse2t64`, or `libfuse2` on older releases),
@@ -59,7 +59,7 @@ npm run licenses     # regenerate THIRD_PARTY_LICENSES.txt after changing bundle
 ```
 src/shared/     Pure TypeScript with no Electron or DOM: all story content and rules
   content/        campaign, NPCs, encyclopedia, temple, files, star map, market
-  logosnet/       page format, address parser, search, the sixteen sites
+  logosnet/       page format, address parser, search, the LogosNet sites
   game/engine.ts  campaign state: facts in, chapters and notices out
   terminal.ts     the virtual shell
   arcade/         chess opponent, maze, solitaire and tactics rules

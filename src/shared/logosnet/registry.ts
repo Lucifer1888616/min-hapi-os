@@ -1,11 +1,12 @@
 import { commonwealth, news, market, forum, radio, games } from './sites/civic';
 import { minhapi, hyperborea, agartha, pleiades, brotherhood } from './sites/sacred';
 import { archives, mars, saturn, mantid, monad } from './sites/history';
+import { library, commons, wars } from './sites/library';
 import type { Page, Site } from './types';
 import { formatLogos, parseLogos } from './url';
 
 /** To add a site: define it in sites/ and list it here. */
-export const SITES: Site[] = [commonwealth, minhapi, hyperborea, agartha, pleiades, archives, monad, news, brotherhood, mars, saturn, mantid, market, forum, radio, games];
+export const SITES: Site[] = [commonwealth, minhapi, hyperborea, agartha, pleiades, archives, monad, news, brotherhood, mars, saturn, mantid, market, forum, radio, games, library, commons, wars];
 
 export const siteByHost = (host: string): Site | undefined => SITES.find((s) => s.host === host);
 

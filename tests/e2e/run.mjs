@@ -189,6 +189,20 @@ try {
     await go('logos://market'); await page.locator('[data-item="ga-ledger"] button').click(); await text('Owned');
   });
 
+  await step('the Monad-Logos books in play', async () => {
+    for (const p of ['library', 'library/regression', 'library/vishnushiva', 'commons', 'commons/keeping', 'wars', 'wars/fall', 'wars/peoples']) { await go(`logos://${p}`); await see(`[data-site="${p.split('/')[0]}"] main h2`); }
+    await go('logos://library/middle'); await page.fill('[aria-label="Your reflection"]', 'A thing can be empty and still hold water.'); await page.getByRole('button', { name: 'Keep in my journal' }).click(); await text('Only you can read it');
+    await go('logos://monad/planet'); for (const b of ['A Hyperborean keeper', 'A quartermaster', 'A scout']) await page.getByRole('button', { name: b }).click(); await text('three Personal Planets');
+    const sort = async (values) => { for (const [i, v] of values.entries()) await page.locator('.site select').nth(i).selectOption(v); };
+    await go('logos://monad/practice'); await sort(['Eternalism', 'Nihilism', 'Middle Way', 'Eternalism', 'Observation', 'Inference', 'Conclusion']); await text('Neither self-existing'); await text('each in its place');
+    await go('logos://monad/figures'); await sort(['Appearance', 'Function', 'Status']); await text('Three questions'); await page.getByRole('button', { name: 'The record does not let me decide' }).click(); await text('not a test for your neighbour');
+    const facts = (await page.evaluate(() => window.hapi.save.get('game'))).facts;
+    for (const f of ['solved:reflect', 'solved:planet', 'solved:middleway', 'solved:inference', 'solved:triad', 'solved:wardens']) assert.ok(facts.includes(f), f);
+    await open('messenger'); await chat('vex', 'vex1', 'regard'); await close('messenger');
+    await open('mail'); await readMail('aneth'); await text('seventh face'); await close('mail');
+    await open('encyclopedia'); await page.click('[data-article="personalplanet"]'); await text('Draws on Karmic Forms'); await close('encyclopedia');
+  });
+
   await step('real browsing in an isolated view', async () => {
     await go(base);
     await until(async () => (await views()).some((v) => v.visible && v.url.startsWith(base) && v.bounds.width > 300), 'visible web view');

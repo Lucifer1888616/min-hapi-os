@@ -135,7 +135,7 @@ export const monad: Site = {
     '': { title: 'Stacks', blocks: [
       h('The Framework'),
       p('A philosophical model by Moshe Reed for exploring individual experience, relational reality, dependent origination and liberation. Its ideas are also taught among the Pleiadians as the Way of the Logos.'),
-      ul('[The Monad](logos://monad/monad)', '[The Logos](logos://monad/logos)', '[Dependent origination and emptiness](logos://monad/arising)', '[Anātmanic divine regression](logos://monad/regression)', '[Seven Principles of Sovereignty](logos://monad/sovereignty)'),
+      ul('[The Reed Library](logos://library)', '[Personal Planets](logos://monad/planet)', '[Practice](logos://monad/practice)', '[When a figure appears](logos://monad/figures)', '[The Monad](logos://monad/monad)', '[The Logos](logos://monad/logos)', '[Dependent origination and emptiness](logos://monad/arising)', '[Anātmanic divine regression](logos://monad/regression)', '[Seven Principles of Sovereignty](logos://monad/sovereignty)'),
     ] },
     monad: { title: 'The Monad', blocks: [ h('The Monad'), p('A centre or continuity of individualized experience: conditioned continuity and apparent unity, not an eternal soul or immutable essence.'), q('The cup holds river water. Pour it back. Which part of the river was the cup?', 'The Cup and the River') ] },
     logos: { title: 'The Logos', blocks: [ h('The Logos'), p('Relational order, intelligibility and mediation, through which different centres share realities: unity without assimilation, individuality without isolation. Not necessarily a creator or cosmic mind.') ] },
@@ -149,5 +149,8 @@ export const monad: Site = {
       h('The Middle Way'), p('The contemplative tradition rejects the false opposition of eternalism and nihilism. Experience need not possess an eternal substance to be experienced, and to matter.'),
       p('The Way of the Logos is studied beside other schools; they are complementary and students often follow several.'),
     ] },
+    planet: { title: 'Personal Planets', blocks: [h('The Personal Planet'), p('The world as disclosed to one centre of experience. Look at one sign through three lives.'), widget('perspectives')] },
+    practice: { title: 'The middle way, practised', blocks: [h('Eternalism, nihilism, or between?'), widget('middleway'), h('Seen, supposed, settled'), widget('inference')] },
+    figures: { title: 'When a figure appears', blocks: [h('Appearance, function, status'), widget('triad'), h('The wardens of hell'), p('Are the wardens who torment the beings of a hell themselves beings? Buddhist philosophers disagreed.'), widget('wardens'), q('A projection may matter without being self-existent.', 'Karmic Forms in the Personal Planet')] },
   },
 };

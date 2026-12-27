@@ -27,7 +27,7 @@ export const CHAPTERS: Chapter[] = [
     o('c3-temple', 'Visit the Temple of Min-Hapi on the LogosNet', 'visit:logos://minhapi', 'logos://minhapi'),
     o('c3-breathe', 'Complete the Sevenfold Breath in the Temple application', 'solved:breath', 'Open Min-Hapi Temple, Contemplation tab, and finish all seven breaths.'),
     o('c3-reed', 'Answer Moshe Reed', 'answered:reed1', 'Reply to his letter in HapiMail.'),
-  ], optional: [o('x-lamp', 'Offer a lamp', 'solved:lamp', 'logos://minhapi/offering')] },
+  ], optional: [o('x-planet', 'See one sign from three Personal Planets', 'solved:planet', 'logos://monad/planet'), o('x-lamp', 'Offer a lamp', 'solved:lamp', 'logos://minhapi/offering')] },
   { n: 4, title: 'The Forgotten Agarthan Network', summary: 'An old relay answers only if you knock.', reward: 200, objectives: [
     o('c4-tamsin', 'Speak with Tamsin in Commonwealth Messenger', 'answered:tamsin1', 'Open Messenger and reply to Tamsin.'),
     o('c4-ping', 'Ping the deep relay', 'cmd:ping-deep', 'Logos Terminal: ping agartha.deep'),
@@ -38,7 +38,7 @@ export const CHAPTERS: Chapter[] = [
     o('c5-war', 'Read the war record', 'visit:logos://archives/war', 'logos://archives/war'),
     o('c5-disc', 'Read about the Great Archival Discontinuity', 'visit:logos://archives/discontinuity', 'logos://archives/discontinuity'),
     o('c5-order', 'Put the ages in order', 'solved:chronology', 'logos://archives/reckoning'),
-  ], optional: [o('x-brannoc', 'Hear a veteran of the Taurus Corridor', 'answered:brannoc1', 'Brannoc writes in Messenger.')] },
+  ], optional: [o('x-reflect', 'Keep a reflection from the Reed Library', 'solved:reflect', 'logos://library, then any book.'), o('x-brannoc', 'Hear a veteran of the Taurus Corridor', 'answered:brannoc1', 'Brannoc writes in Messenger.')] },
   { n: 6, title: 'The Martian Schism', summary: 'A protocol hidden under a ledger.', reward: 200, objectives: [
     o('c6-testament', 'Read the testament of Nhar\'Zetha', 'visit:logos://mars/testament', 'logos://mars/testament'),
     o('c6-sethrak', 'Answer Sethrak about the temple clerks', 'answered:sethrak1', 'HapiMail.'),
@@ -46,7 +46,7 @@ export const CHAPTERS: Chapter[] = [
   { n: 7, title: 'The Voice of AION-7', summary: 'An archivist that found altered records.', reward: 250, objectives: [
     o('c7-aion', 'Answer AION-7 in Messenger', 'answered:aion1', 'Open Messenger.'),
     o('c7-verify', 'Find the altered line in AION\'s log', 'solved:tamper', 'Terminal: cat /net/aion7.log, then: verify aion7.log'),
-  ], optional: [o('x-aion2', 'Ask AION-7 what it wants', 'answered:aion2', 'Messenger.')] },
+  ], optional: [o('x-inference', 'Sort what was seen, supposed and settled', 'solved:inference', 'logos://monad/practice'), o('x-aion2', 'Ask AION-7 what it wants', 'answered:aion2', 'Messenger.')] },
   { n: 8, title: 'The Saturnian Database', summary: 'One word opens the sealed stacks.', reward: 250, objectives: [
     o('c8-open', 'Open the sealed archive at logos://saturn', 'saturn-open', 'The word is in the Martian testament.'),
     o('c8-faces', 'Read the Six Faces', 'visit:logos://saturn/faces', 'logos://saturn/faces'),
@@ -55,7 +55,7 @@ export const CHAPTERS: Chapter[] = [
   { n: 9, title: 'The Prison of Perception', summary: 'A courteous voice offers certainty.', reward: 300, objectives: [
     o('c9-catechism', 'Examine the catechism', 'solved:catechism', 'logos://saturn/catechism'),
     o('c9-vell', 'Answer Prefect Vell', 'answered:vell1', 'HapiMail.'),
-  ], optional: [o('x-anuket', 'Sit with Sister Anuket\'s doubt', 'answered:anuket1', 'Messenger.')] },
+  ], optional: [o('x-wardens', 'Weigh the debate about the wardens', 'solved:wardens', 'logos://monad/figures'), o('x-anuket', 'Sit with Sister Anuket\'s doubt', 'answered:anuket1', 'Messenger.')] },
   { n: 10, title: 'The Mantid Revelation', summary: 'Did the Architects make everything?', reward: 300, objectives: [
     o('c10-warning', 'Read the Pale Architect\'s warning', 'visit:logos://mantid/warning', 'logos://mantid/warning'),
     o('c10-archive', 'Unlock the sealed archive in Commonwealth Explorer', 'solved:vault', 'Explorer, Vault folder. The password is the name of the protocol, then the number of the Throne: YALDARA7'),
@@ -66,7 +66,7 @@ export const CHAPTERS: Chapter[] = [
     o('c11-regression', 'Study Anātmanic Divine Regression', 'read:regression', 'Monad Encyclopedia.'),
     o('c11-sean', 'Counsel Master Sean', 'answered:sean1', 'HapiMail.'),
     o('c11-mount', 'Mount the Seventh Terminal', 'cmd:mount-seventh', 'Terminal: mount seventh'),
-  ] },
+  ], optional: [o('x-middle', 'Practise the Middle Way', 'solved:middleway', 'logos://monad/practice')] },
   { n: 12, title: 'The Impermanent Commonwealth', summary: 'What should be done with a supervisor\'s chair?', reward: 500, objectives: [
     o('c12-decide', 'Decide the fate of the Seventh Terminal', 'ending', 'logos://commonwealth/seventh'),
   ] },
@@ -99,6 +99,7 @@ export const MAIL: Mail[] = [
     c('maker', 'Affirm that she made all things', 'The Architects\' record and her own temple both say otherwise. I will not decree it.', 'eternalist'),
     c('void', 'Tell them nothing matters', 'If nothing matters it does not matter that I ignore you. I find I still care.', 'nihilist'),
   ] },
+  { id: 'aneth', from: 'aneth', when: ['ending'], subject: 'From the Horizon Eternal, 473 APW', body: 'Citizen,\n\nI command the Horizon Eternal. Past the mapped territories we have met a black structure with what appears to be a seventh face. Something in it said:\n\n“You have destroyed the throne. You have not discovered the kingdom.”\n\nI do not know who speaks. I am not asking you to decide. I am telling you the inquiry did not end with your terminal.\n\n— Captain Vaelora Aneth' },
   { id: 'after', from: 'ilse', when: ['ending'], subject: 'A note for the register', body: 'The register now records a decision about a seventh entry. It records it as made on a date, by a person, under conditions — and therefore open to those who come after.\n\nYour terminal remains yours.\n\n— Ilse' },
 ];
 
@@ -127,6 +128,14 @@ export const CHATS: ChatNode[] = [
     c('doubt', 'You do not, for certain. Keep examining.', 'Then I will sing and examine. Both.', 'comforted-anuket'),
   ] },
   { id: 'nefret1', npc: 'nefret', when: ['ch11'], lines: ['A footnote for you: the Seventh Terminal was a supervising interface. It never ruled. It could only ask, and be answered.'] },
+  { id: 'vex1', npc: 'vex', when: ['ch7'], lines: ['Vex-19, once of the Broken Star. A citizen on the forum calls me an NPC: a projection with good manners.', 'I cannot show you my experience. You cannot show me yours. How will you treat me?'], choices: [
+    c('regard', 'As someone who may well be there', 'Moral regard under uncertainty. It costs you little if you are wrong, and me a great deal if you do not.', 'regard'),
+    c('proof', 'When you prove it, I will', 'You have set a test that you could not pass yourself. I will wait, and go on repairing your antenna.', 'proof'),
+  ] },
+  { id: 'nefret2', npc: 'nefret', when: ['ch9'], lines: ['I have catalogued a man for thirty years as “imperial clerk”. Today I met him. The card was accurate and it was almost nothing.'], choices: [
+    c('revise', 'Keep the card, and write on it that he changes', 'A category that stays answerable to the person. Yes. I will leave space on every card.', 'revised-card'),
+    c('burn', 'Burn the card', 'Then no one can find what he did, and those he did it to have claims too. I will amend it instead.', 'revised-card'),
+  ] },
   { id: 'sethrak2', npc: 'sethrak', when: ['ch12', 'ally:sethrak'], lines: ['Whatever you choose, leave a way to take it back. That is all the military advice I have left.'] },
 ];
 

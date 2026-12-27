@@ -3,7 +3,12 @@
 The setting, story, names, dialogue, mission text, encyclopedia and fictional websites of
 MIN-HAPI OS are adapted from **The Pleiadian Wars: The Black Cube of Mars**, Volumes 1–3,
 Copyright © 2026 by The Logos / Moshe Reed, and from the companion games *The Pleiadian Wars:
-Kingdoms of Min-Hapi*. They are licensed under the
+Kingdoms of Min-Hapi*, and from these books by the same author: *Anātmanic Divine Regression*,
+*The Middle Way of Emptiness*, *The Lie of “Us Versus Them”*, *Against the Anti-Logos System*,
+*The Commons of the Logos*, *Karmic Forms in the Personal Planet*, *The Accusation of Madness*,
+*The Applause-Seeking NPC*, *Spiritually Castrated*, *The Open Circle of Krishna*,
+*The Devotional Face of Emptiness* and *Vishnu and Shiva: Two Gods, Neither Two Nor One*
+(2 volumes). They are licensed under the
 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).
 
 **Credit:** the Logos.

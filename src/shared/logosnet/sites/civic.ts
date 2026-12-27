@@ -10,7 +10,7 @@ export const commonwealth: Site = {
       p('The Logos Commonwealth is a voluntary community founded upon cooperation, discernment, experiential sovereignty and mutual respect rather than compulsory unity. Membership can be taken up, and it can be laid down.'),
       p('Start with the [Charter of Cooperation](logos://commonwealth/charter), read today\'s [News](logos://news), or visit the [Temple of the Seven Arms](logos://minhapi).'),
       h('Civic services'),
-      ul('[Charter of Cooperation](logos://commonwealth/charter)', '[Computing Authority and your terminal](logos://commonwealth/computing)', '[Citizen register and petitions](logos://commonwealth/petitions)', '[Commonwealth Market](logos://market)', '[Interstellar Forum](logos://forum)'),
+      ul('[Charter of Cooperation](logos://commonwealth/charter)', '[Computing Authority and your terminal](logos://commonwealth/computing)', '[Citizen register and petitions](logos://commonwealth/petitions)', '[Commonwealth Market](logos://market)', '[Interstellar Forum](logos://forum)', '[The Reed Library](logos://library)', '[The Commons of the Logos](logos://commons)', '[War records](logos://wars)'),
     ] },
     charter: { title: 'Charter of Cooperation', blocks: [
       h('Charter of Cooperation'),

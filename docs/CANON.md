@@ -39,3 +39,22 @@ Jacob and Master Sean as kings; Scholar Nefret; the three quoted hymns and teach
 | The brief calls Sethrak a former Martian royal | Followed |
 | Is Min-Hapi the first cause? | Never |
 | Theistic or apophatic? | Left to the player; neither is settled |
+
+## The Monad–Logos books (added in 1.2)
+
+Read in full, after removing word-for-word repeats: Anātmanic Divine Regression, The Middle Way of
+Emptiness, The Lie of “Us Versus Them”, Against the Anti-Logos System, Karmic Forms in the Personal
+Planet, The Accusation of Madness, Spiritually Castrated, The Open Circle of Krishna and The
+Devotional Face of Emptiness. Read in part: The Applause-Seeking NPC and The Commons of the Logos
+(openings and conclusions); Vishnu and Shiva (contents and conclusion only).
+
+| In the game | Handling |
+| --- | --- |
+| Comparisons with Buddhist, Christian, Latter-day Saint and Hindu traditions | Shown as the author's interpretation, never as those traditions' doctrine or as Commonwealth fact |
+| The NPC hypothesis | Always with the book's limit: moral regard under uncertainty |
+| Ending copyright | Presented as the books' argument; the licence still asks for credit |
+| Mental health and accusations | Only the evidence-and-inference practice is used in play |
+| Personal statements in the authors' notes | Not included |
+
+New and for review: the practice sorters' sentences, the two signs seen through three lives,
+the conversations of Vex-19 and Nefret, and Captain Aneth's letter.

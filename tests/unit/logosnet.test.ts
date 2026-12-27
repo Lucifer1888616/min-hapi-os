@@ -3,6 +3,7 @@ import { classifyInput, parseLogos } from '../../src/shared/logosnet/url';
 import { resolve, search, SITES } from '../../src/shared/logosnet/registry';
 import { parseInline, parseMarkup } from '../../src/shared/logosnet/markup';
 import { ARTICLES } from '../../src/shared/content/encyclopedia';
+import { BOOKS } from '../../src/shared/content/library';
 
 const all = () => true;
 const none = () => false;
@@ -21,8 +22,8 @@ describe('addresses', () => {
 });
 
 describe('LogosNet', () => {
-  it('has the sixteen sites of the brief', () => {
-    expect(SITES.map((s) => s.host).sort()).toEqual(['616', 'agartha', 'archives', 'commonwealth', 'forum', 'games', 'hyperborea', 'mantid', 'market', 'mars', 'minhapi', 'monad', 'news', 'pleiades', 'radio', 'saturn']);
+  it('has the sixteen sites of the brief and three for the books', () => {
+    expect(SITES.map((s) => s.host).sort()).toEqual(['616', 'agartha', 'archives', 'commons', 'commonwealth', 'forum', 'games', 'hyperborea', 'library', 'mantid', 'market', 'mars', 'minhapi', 'monad', 'news', 'pleiades', 'radio', 'saturn', 'wars']);
   });
   it('has no broken links', () => {
     const texts: string[] = [];
@@ -57,5 +58,13 @@ describe('LogosNet', () => {
     const ids = new Set(ARTICLES.map((a) => a.id));
     for (const id of ['arising', 'emptiness', 'regression', 'monad', 'logos', 'modal', 'impermanence', 'wars', 'empire', 'mantid', 'cube', 'commonwealth']) expect(ids.has(id), id).toBe(true);
     for (const a of ARTICLES) for (const s of a.see) expect(ids.has(s), `${a.id} -> ${s}`).toBe(true);
+  });
+});
+
+describe('the Reed shelf', () => {
+  it('has a page for every book', () => {
+    for (const b of BOOKS) expect(resolve(`logos://library/${b.id}`, none).ok, b.id).toBe(true);
+    expect(ARTICLES.filter((a) => a.source).length).toBeGreaterThan(45);
+    expect(new Set(ARTICLES.map((a) => a.id)).size).toBe(ARTICLES.length);
   });
 });

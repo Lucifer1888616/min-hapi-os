@@ -27,5 +27,11 @@ export const EVENTS: { yearsBPW: number; system: string; text: string }[] = [
   { yearsBPW: 6_200_000, system: 'mars', text: 'First diplomatic contact with Mars' },
   { yearsBPW: 3_600_000, system: 'orion', text: 'Expeditions into the Silent Regions' },
   { yearsBPW: 0, system: 'taurus', text: 'War declared; battle of the Taurus Corridor' },
+  { yearsBPW: 0, system: 'elysion', text: 'Fall of Outpost Elysion' },
+  { yearsBPW: 0, system: 'orion', text: 'The Orion campaign; prisoners freed on Vhalos' },
+  { yearsBPW: 0, system: 'sunless', text: 'The expedition meets the Pale Architect' },
+  { yearsBPW: 0, system: 'saturn', text: 'Saturnian revolt; AION-7 joins' },
+  { yearsBPW: 0, system: 'mars', text: 'Siege of Phobos and the Red Desert Offensive' },
   { yearsBPW: -1, system: 'mars', text: 'Fall of the Black Cube; New Covenant of the Seven Stars' },
+  { yearsBPW: -473, system: 'orion', text: 'Horizon Eternal reports the Seventh Structure, beyond the charts' },
 ];

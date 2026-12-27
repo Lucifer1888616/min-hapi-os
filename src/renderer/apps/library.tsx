@@ -42,6 +42,8 @@ export function Temple(_: AppProps) {
       {tab === 'Teachings' && <div className="pad scroll">
         <h3>Two ways of honouring her</h3><p><b>Theistic:</b> she is a real being with her own experience and compassion, to whom one may relate. <b>Apophatic:</b> her nature cannot be exhausted by words. Neither is imposed.</p>
         <h3>Not the first cause</h3><p>Min-Hapi is not an independently existing absolute creator. Her manifestation arises through dependent origination and anātmanic divine regression.</p>
+        <h3>Devotion without possession</h3><p>Reverence and relationship need not demand that the beloved be a self-existing substance, or be captured by our concepts. Love her closely; do not claim to own her.</p>
+        <h3>Test it by compassion</h3><p>If devotion widens care, it is moving well. If it turns to contempt, fear or a claim to be above others, examine it.</p>
         <h3>Ethics</h3><p>Voluntary devotion, intellectual independence, sovereignty, compassion with discernment, defence without conquest, nonattachment. No priest, prophet, king or institution has final authority over a mind.</p>
         <button onClick={() => launch('navigator', 'logos://minhapi')}>Visit the Temple on the LogosNet</button>
       </div>}
@@ -68,14 +70,14 @@ export function Encyclopedia({ arg, argSeq }: AppProps) {
           <h3>{article.title}</h3>
           {article.body.map((p, i) => <p key={i}>{p}</p>)}
           <p>See also: {article.see.map((s) => <button key={s} className="linkish" onClick={() => setId(s)}>{articleById(s)!.title}</button>)}</p>
-          <small>{article.source ? 'Draws on The Pleiadian Wars, Volumes 1–3, by The Logos / Moshe Reed (CC BY-SA 4.0).' : 'Wider or new canon; not taken from the three volumes.'}</small>
+          <small>{article.source ? `Draws on ${article.source}, by The Logos / Moshe Reed (CC BY-SA 4.0).` : 'Wider or new canon; not taken from the books.'}</small>
         </>}
       </article>
     </div>
   );
 }
 
-const years = (y: number) => (y > 0 ? (y >= 1e9 ? `${y / 1e9} billion BPW` : y >= 1e6 ? `${y / 1e6} million BPW` : `${y} BPW`) : y === 0 ? 'War declared' : 'After the war');
+const years = (y: number) => (y > 0 ? (y >= 1e9 ? `${y / 1e9} billion BPW` : y >= 1e6 ? `${y / 1e6} million BPW` : `${y} BPW`) : y === 0 ? 'War era' : y < -1 ? `${-y} years APW` : 'After the war');
 export function StarMap(_: AppProps) {
   const game = useStore((s) => s.game);
   const [sel, setSel] = useState('alcyone');
