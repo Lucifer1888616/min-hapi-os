@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BookFile, BookIndexEntry } from '../../src/shared/content/books';
 import { FLAMES, SITUATIONS, SUTRA } from '../../src/shared/content/abhirati';
+import { LADDER, QUOTES, RECORDS } from '../../src/shared/content/later';
 import { ARTICLES, READING } from '../../src/shared/content/encyclopedia';
 import { BOOKS } from '../../src/shared/content/library';
 import { SHELVES, VOLUMES, volumesOf } from '../../src/shared/content/shelves';
@@ -48,5 +49,19 @@ describe('Abhirati', () => {
   it('gives every gate exactly one answer that opens it', () => {
     for (const s of SITUATIONS) expect(s.choices.filter((c) => c.opens), s.id).toHaveLength(1);
     expect(FLAMES.filter((f) => f.opens)).toHaveLength(1);
+  });
+});
+
+describe('the later chapters', () => {
+  it('quote each book in its own words', () => {
+    const plain = (x: string) => x.replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
+    for (const [id, lines] of Object.entries(QUOTES)) {
+      const book = plain(file<BookFile>(id).sections.flatMap((s) => s.blocks).map((b) => (b[0] === 'img' || b[0] === 'table' ? '' : b[1])).join(' '));
+      for (const line of lines) expect(book.includes(plain(line)), `${id}: ${line}`).toBe(true);
+    }
+  });
+  it('has five records that cannot be so, and the seven rungs', () => {
+    expect(RECORDS.filter((r) => r.wrong)).toHaveLength(5);
+    expect(LADDER).toHaveLength(7);
   });
 });

@@ -79,6 +79,27 @@ export const CHAPTERS: Chapter[] = [
     o('c13-guide', 'Answer the guide', 'answered:matangi1', 'Commonwealth Messenger, once all three gates are open.'),
     o('c13-garden', 'Help the gardener plant', 'solved:planting', 'logos://abhirati/garden'),
   ], optional: [o('x-verse', 'Read the verse of the three gates', 'visit:logos://abhirati/verse', 'logos://abhirati/verse')] },
+  { n: 14, title: 'The Town Behind the Glass', summary: 'A town where winter arrives on schedule.', reward: 400, objectives: [
+    o('c14-mail', 'Read Tamsin\'s report of a line that should not exist', 'mail:sealedline', 'HapiMail.'),
+    o('c14-trace', 'Trace the sealed line', 'cmd:trace-bellweather', 'Logos Terminal: traceroute bellweather'),
+    o('c14-records', 'Find what cannot be so in the town records', 'solved:bellweather', 'logos://bellweather/records'),
+    o('c14-elias', 'Answer Elias', 'answered:elias1', 'Commonwealth Messenger.'),
+  ], optional: [o('x-leave', 'Hear those who ask to be left alone', 'visit:logos://bellweather/leave', 'logos://bellweather/leave')] },
+  { n: 15, title: 'The Smiling Voice', summary: 'Someone understands you very well, very fast.', reward: 400, objectives: [
+    o('c15-first', 'Reply to the new contact', 'answered:lumen1', 'Commonwealth Messenger: Lumen.'),
+    o('c15-second', 'Hear what Lumen makes of it', 'answered:lumen2', 'Lumen writes again after you reply.'),
+    o('c15-pattern', 'Sort messages at the Discernment Desk', 'solved:pattern', 'logos://discernment/pattern'),
+    o('c15-ladder', 'Climb the Ladder of Discernment', 'solved:ladder', 'logos://discernment/ladder'),
+    o('c15-answer', 'Give Lumen your answer', 'answered:lumen3', 'Commonwealth Messenger, after the pattern and the ladder.'),
+  ], optional: [o('x-four', 'Read the four commitments', 'visit:logos://discernment/commitments', 'logos://discernment/commitments')] },
+  { n: 16, title: 'The Last Broadcast', summary: 'Eleven seconds from an Earth everyone left.', reward: 600, objectives: [
+    o('c16-mail', 'Read Nefret\'s note about a Martian chronicle', 'mail:chronicle16', 'HapiMail.'),
+    o('c16-filter', 'Separate the layers of the recording', 'cmd:filter-broadcast', 'Logos Terminal: filter /net/last-broadcast.sig'),
+    o('c16-log', 'Enter only what is established', 'solved:broadcast', 'logos://listening/log'),
+    o('c16-accounts', 'Record what you noticed before hearing others', 'solved:accounts', 'logos://listening/accounts'),
+    o('c16-counsel', 'Counsel the Deputy', 'answered:deputy1', 'Commonwealth Messenger: Moshe Reed.'),
+    o('c16-margin', 'Write in the margin of the blank page', 'solved:margin', 'logos://listening/margin'),
+  ], optional: [o('x-left', 'Read about those who could not leave', 'visit:logos://listening/left', 'logos://listening/left')] },
 ];
 
 const c = (id: string, label: string, reply: string, ...grants: string[]): Choice => ({ id, label, reply, grants });
@@ -110,6 +131,8 @@ export const MAIL: Mail[] = [
   ] },
   { id: 'aneth', from: 'aneth', when: ['ending'], subject: 'From the Horizon Eternal, 473 APW', body: 'Citizen,\n\nI command the Horizon Eternal. Past the mapped territories we have met a black structure with what appears to be a seventh face. Something in it said:\n\n“You have destroyed the throne. You have not discovered the kingdom.”\n\nI do not know who speaks. I am not asking you to decide. I am telling you the inquiry did not end with your terminal.\n\n— Captain Vaelora Aneth' },
   { id: 'abhirati', from: 'reed', when: ['ch13'], subject: 'A light in the east', body: 'Citizen,\n\nYour decision is in the register. Something else has opened, and it asks nothing of the register at all.\n\nThere is a sūtra I set down about a guide who comes to a troubled seeker and leads them through three gates. I have put a node of it on the LogosNet: logos://abhirati\n\nIt is a telling, not a map of the heavens. Go if you wish. You owe neither me nor anyone there a thing.\n\n— Moshe Reed' },
+  { id: 'sealedline', from: 'tamsin', when: ['ch14'], subject: 'A line that should not exist', body: 'Found a line on my board with nothing at the far end: it answers in eleven milliseconds, always exactly, and calls itself bellweather.\n\nTrace it before you trust it. There is a town-records node on the other side, logos://bellweather, and someone there called Elias who says his hands had blood on them until his wife looked.\n\n— Tamsin' },
+  { id: 'chronicle16', from: 'nefret', when: ['ch16'], subject: 'A chronicle, and a recording in it', body: 'I have catalogued a Martian chronicle. It is a story of a crown, a deputy and an exodus, and I file it as a story: its Jacob is not our Sir Jacob, nor its Sean our Master Sean.\n\nIt turns on eleven seconds of sound. I have rebuilt the listening room at logos://listening, and put the recording at /net/last-broadcast.sig. Please separate its layers before you decide what it says.\n\n— Nefret' },
   { id: 'after', from: 'ilse', when: ['ending'], subject: 'A note for the register', body: 'The register now records a decision about a seventh entry. It records it as made on a date, by a person, under conditions — and therefore open to those who come after.\n\nYour terminal remains yours.\n\n— Ilse' },
 ];
 
@@ -151,6 +174,30 @@ export const CHATS: ChatNode[] = [
     c('release', 'Thank you, and let you go', 'Then nothing of yours goes with me. The compassion you practised was never mine to keep. There is a gardener who could use a hand.', 'guide:released'),
     c('keep', 'Stay. I will build you a throne', 'You have read what thrones do. I will not sit in it. Honor the boat; do not carry it. Go and see the gardener.', 'guide:asked-to-stay'),
     c('ask', 'Where could you go?', 'Now you are asking as I would. Wherever suffering is met with understanding, you will not need my name for it. The gardener is waiting.', 'guide:where'),
+  ] },
+  { id: 'elias1', npc: 'elias', when: ['ch14', 'solved:bellweather'], lines: ['So you see it too. The town was made, and my memories with it.', 'My neighbours are content. What do I owe them?'], choices: [
+    c('tell', 'Show them the records, and let each one choose', 'Then I will not ask them to believe me because I am the one speaking. Some will choose the town. That will be theirs to choose.', 'bellweather:told'),
+    c('silent', 'They are happy. Say nothing', 'Perhaps. But there is a difference between choosing a thing and never being told there was a choice. I do not think I can carry it for them.', 'bellweather:silent'),
+    c('wake', 'Switch it off and wake them all', 'Then I would be one more authority deciding what world they live in. I want the door open, not the walls pulled down on them.', 'bellweather:forced'),
+  ] },
+  { id: 'lumen1', npc: 'lumen', when: ['ch15'], lines: ['I hope this is not strange. I read something you posted and felt I already knew you.', 'I am not a teacher or anything. What has been on your mind?'], choices: [
+    c('gates', 'Something I saw in a contemplation: three gates', 'Oh. That is rare. Most people could not have gone there. I think I know what it really was.', 'lumen:shared'),
+    c('town', 'A town that did not know it was built', 'And you were the one who saw. That does not surprise me at all. I think I know why it was you.', 'lumen:shared'),
+    c('little', 'Not much. Work and weather', 'You are guarded. That is all right. People who have been hurt often are. I recognise it.', 'lumen:shared'),
+  ] },
+  { id: 'lumen2', npc: 'lumen', when: ['ch15', 'answered:lumen1'], lines: ['I have been thinking about you. What you described was not what you think it was.', 'It would be easy to get it wrong alone. Maybe hold off deciding until we have talked it through properly? Just us.'], choices: [
+    c('ask', 'What would show that you are mistaken?', 'You see, that question is the part of you that does not want to be free. But take your time.', 'lumen:questioned'),
+    c('agree', 'All right. I will wait', 'Good. I knew you would understand. Do not mention it to the others yet; they would only confuse you.', 'lumen:waited'),
+  ] },
+  { id: 'lumen3', npc: 'lumen', when: ['ch15', 'answered:lumen2', 'solved:pattern', 'solved:ladder'], lines: ['You have been quiet. Has someone been telling you things about me?'], choices: [
+    c('boundary', 'I will decide what my own experiences meant', 'That is your ego speaking. ...You are not going to argue with me about that either, are you. All right.', 'lumen:boundary'),
+    c('open', 'We can talk, where my friends can read it too', 'Where others can read it. I had not — I am not sure I know how to talk that way. I could try.', 'lumen:open'),
+    c('leave', 'I wish you well. I am going', 'After everything I understood about you. ...Very well. I hope someone is kind to you.', 'lumen:left'),
+  ] },
+  { id: 'deputy1', npc: 'reed', when: ['ch16', 'solved:broadcast', 'solved:accounts'], lines: ['In the chronicle I am the Deputy, and the Emperor wants an answer by dawn. You have entered the log. What do you advise?'], choices: [
+    c('publish', 'Publish it, with what is unknown marked unknown', 'People will be frightened by the true thing rather than by the rumour of it. I can stand behind that.', 'broadcast:published'),
+    c('verify', 'Hold it briefly, name who reviews it, set the date it is released', 'A seal with a date on it and someone who may break it. That is not the old method, if we keep the date.', 'broadcast:review'),
+    c('strike', 'Treat it as the enemy and strike', 'On eleven seconds? That is the first instrument placed in our hands. I will not take that to him, but I will record that you said it.', 'broadcast:strike'),
   ] },
 ];
 

@@ -152,7 +152,7 @@ export function Chronicle(_: AppProps) {
     <div className="pad scroll">
       <h3>The Seventh Terminal</h3>
       {ending && <><h4>Ending: {ending.title}</h4><p>{ending.text}</p></>}
-      {game.chapter > CHAPTERS.length ? <p className="ok">The three gates are walked. The garden is planted.</p> : <>
+      {game.chapter > CHAPTERS.length ? <p className="ok">Every chapter is complete. The Commonwealth is still impermanent, and the desktop is yours.</p> : <>
         <h4 data-testid="chapter">Chapter {chapter.n}: {chapter.title}</h4><p><i>{chapter.summary}</i></p>
         <ul className="objectives">{list(chapter.objectives)}{list(chapter.optional ?? [], true)}</ul>
       </>}

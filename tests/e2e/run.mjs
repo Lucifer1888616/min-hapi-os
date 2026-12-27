@@ -187,6 +187,41 @@ try {
     for (const s of ['Compassion', 'Wisdom', 'Imperturbable Suchness']) await page.getByRole('button', { name: `Plant ${s}` }).click();
     await see('[data-gate="garden"]'); await chapter(14); await shot('08e-garden');
   });
+  await step('chapter 14: the town behind the glass', async () => {
+    await open('mail'); await readMail('sealedline'); await close('mail');
+    await open('terminal'); await term('traceroute bellweather'); await close('terminal');
+    await go('logos://bellweather'); await shot('09a-bellweather'); await go('logos://bellweather/records');
+    await page.check('[data-record="shop"]'); await page.getByRole('button', { name: 'Compare the records' }).click(); await text('ordinary life');
+    await page.uncheck('[data-record="shop"]');
+    for (const r of ['ages', 'clock', 'photos', 'grandparents', 'centre']) await page.check(`[data-record="${r}"]`);
+    await page.getByRole('button', { name: 'Compare the records' }).click(); await see('[data-solved="bellweather"]');
+    await open('messenger'); await chat('elias', 'elias1', 'tell'); await close('messenger'); await chapter(15);
+    await go('logos://bellweather/leave'); await text('LEAVE US ALONE');
+  });
+  await step('chapter 15: the smiling voice', async () => {
+    await open('messenger'); await chat('lumen', 'lumen1', 'gates'); await reply('lumen2', 'ask'); await shot('09b-lumen'); await close('messenger');
+    await go('logos://discernment/pattern');
+    for (const [i, v] of ['Trust', 'Just talk', 'Influence', 'Authority', 'Dependence', 'Just talk'].entries()) await page.selectOption(`[aria-label="Message ${i + 1}"]`, v);
+    await page.getByRole('button', { name: 'Check the pattern' }).click(); await see('[data-solved="pattern"]');
+    await go('logos://discernment/ladder'); await page.getByRole('button', { name: 'Revision' }).click(); await text('Not yet');
+    for (const r of ['Observation', 'Documentation', 'Interpretation', 'Alternative hypotheses', 'Corroboration', 'Provisional judgment', 'Revision']) await page.getByRole('button', { name: r, exact: true }).click();
+    await see('[data-solved="ladder"]'); await go('logos://discernment/commitments');
+    await open('messenger'); await chat('lumen', 'lumen3', 'boundary'); await close('messenger'); await chapter(16);
+  });
+  await step('chapter 16: the last broadcast', async () => {
+    await open('mail'); await readMail('chronicle16'); await close('mail');
+    await go('logos://listening'); await shot('09c-listening');
+    await go('logos://listening/log'); await text('has not separated the layers');
+    await open('terminal'); await term('filter /net/last-broadcast.sig'); await text('WE HEAR YOUR CROWN.'); await close('terminal');
+    for (const [i, yes] of [true, true, false, true, false, false].entries()) await page.locator(`[data-claim="${i}"]`).getByRole('button', { name: yes ? 'Established' : 'Not established', exact: true }).click();
+    await page.getByRole('button', { name: 'Enter in the log' }).click(); await see('[data-solved="broadcast"]');
+    await go('logos://listening/accounts'); await page.getByRole('button', { name: 'Grief' }).click(); await see('[data-solved="accounts"]');
+    await open('messenger'); await chat('reed', 'deputy1', 'verify'); await close('messenger');
+    await go('logos://listening/left'); await text('Tell the children');
+    await go('logos://listening/margin'); await page.fill('[aria-label="Your reflection"]', 'Only if it keeps the date on the seal.'); await page.getByRole('button', { name: 'Keep in my journal' }).click();
+    await chapter(17); await shot('09d-margin');
+    await open('chronicle'); await text('Every chapter is complete'); await close('chronicle');
+  });
 
   await step('every LogosNet site renders', async () => {
     await open('settings'); await page.selectOption('[data-testid="mode"]', 'free'); await close('settings');

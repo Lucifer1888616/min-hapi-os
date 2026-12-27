@@ -125,3 +125,10 @@ Follows *The Sūtra of Compassion Unboundless*: the assembly, the gates of Compa
 the guide who will not be clung to, and the gardener. Lines shown as the sūtra's are checked against the book by a test.
 The situations, choices and puzzles are written for the game. It opens after any ending, so the twelve chapters of the
 brief are unchanged, and campaigns already finished pick it up on their next start.
+
+## Chapters 14 to 16 (1.17)
+
+*The Town Behind the Glass* (after The Glass Vault), *The Smiling Voice* (after The Smiling Archon) and *The Last
+Broadcast* (after The Crown Beyond Earth). Quotations are checked against the books by a test; the puzzles, messages and
+choices are written for the game. The voice is an invented contact, Lumen, so that no one in the memoir is portrayed.
+The Martian chronicle is filed as a story: its Jacob and Sean are not the game's Sir Jacob and Master Sean.

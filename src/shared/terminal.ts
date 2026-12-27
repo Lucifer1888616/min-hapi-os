@@ -1,4 +1,5 @@
 /** The Logos Terminal. A closed, pure interpreter: it reads the game's virtual files and returns text. It cannot run anything on the host. */
+import { CHAPTERS } from './content/campaign';
 import { FILES, checksum, type VFile } from './content/files';
 import { has, type GameState } from './game/engine';
 
@@ -35,11 +36,11 @@ export function listDir(files: VFile[], dir: string): { dirs: string[]; files: V
 
 const HELP = [
   'help                 this list', 'ls [dir] · cd <dir> · cat <file> · pwd', 'whoami · date · sysinfo · fortune · hint', 'ping <host> · traceroute <host>',
-  'connect <host> · scan <node> · query <word>', 'verify <file>        check a log\'s checksums', 'decrypt <file> <key>', 'mount <name>         attach a restored interface',
+  'connect <host> · scan <node> · query <word>', 'verify <file>        check a log\'s checksums', 'filter <file>        separate the layers of a recording', 'decrypt <file> <key>', 'mount <name>         attach a restored interface',
   'open <app>           start a desktop application', 'clear',
 ];
 const APPS = ['navigator', 'reader', 'mail', 'messenger', 'temple', 'encyclopedia', 'explorer', 'terminal', 'player', 'starmap', 'market', 'arcade', 'journal', 'chronicle', 'settings', 'weaver'];
-const HOSTS: Record<string, number> = { commonwealth: 4, minhapi: 7, hyperborea: 49, 'agartha.deep': 700, saturn: 1290 };
+const HOSTS: Record<string, number> = { commonwealth: 4, minhapi: 7, hyperborea: 49, 'agartha.deep': 700, saturn: 1290, bellweather: 11 };
 
 export function run(line: string, ctx: TermContext): TermResult {
   const [cmd = '', ...args] = line.trim().split(/\s+/);
@@ -55,7 +56,7 @@ export function run(line: string, ctx: TermContext): TermResult {
     case 'help': case 'man': return say(...HELP);
     case 'clear': res.clear = true; return res;
     case 'pwd': return say(ctx.cwd);
-    case 'whoami': return say(`${state.citizen} — citizen of the Logos Commonwealth (chapter ${Math.min(state.chapter, 13)})`);
+    case 'whoami': return say(`${state.citizen} — citizen of the Logos Commonwealth (chapter ${Math.min(state.chapter, CHAPTERS.length)})`);
     case 'date': return say('Era: After the Pleiadian Wars. Your own clock is on the taskbar.');
     case 'sysinfo': return say('MIN-HAPI OS · Logos Commonwealth Computing Authority', 'Shell: ledger-sh (virtual)', `Credits: ${state.credits}`, 'Telemetry: none');
     case 'echo': return say(args.join(' '));
@@ -84,7 +85,17 @@ export function run(line: string, ctx: TermContext): TermResult {
       if (arg === 'agartha.deep') res.facts.push('cmd:ping-deep');
       return say(`PING ${arg} (virtual)`, ...[0, 1, 2].map((i) => `reply ${i + 1}: ${HOSTS[arg] + i} ms`), arg === 'agartha.deep' ? 'The relay is awake. It will accept a connection.' : 'ok');
     }
-    case 'traceroute': return arg in HOSTS ? say('1  your-terminal', '2  relay.aurelion', arg === 'saturn' ? '3  * * * (sealed)' : `3  ${arg}`) : say('traceroute: unknown node');
+    case 'traceroute': {
+      if (!(arg in HOSTS)) return say('traceroute: unknown node');
+      if (arg === 'bellweather') { res.facts.push('cmd:trace-bellweather'); return say('1  your-terminal', '2  relay.aurelion', '3  a wall painted to look like distance', '4  bellweather (inside the wall)', 'Read its records at logos://bellweather'); }
+      return say('1  your-terminal', '2  relay.aurelion', arg === 'saturn' ? '3  * * * (sealed)' : `3  ${arg}`);
+    }
+    case 'filter': {
+      const f = args[0] ? file(args[0]) ?? files.find((x) => x.path === `/net/${args[0]}`) : undefined;
+      if (f?.path !== '/net/last-broadcast.sig') return say(f ? 'filter: nothing to separate' : 'filter <file>');
+      res.facts.push('cmd:filter-broadcast');
+      return say('layer 1: one voice, thin and hoarse, 11 seconds', 'layer 2: a pulse beneath it: ··· ··· (too regular to be static)', 'layer 2, translated: WE HEAR YOUR CROWN.', 'Sender: not shown by either layer.');
+    }
     case 'connect': {
       if (arg !== 'agartha.deep') return say(arg ? `connect: ${arg} does not take connections` : 'connect <host>');
       if (!has(state, 'cmd:ping-deep')) return say('connect: no answer. Old relays expect a ping first.');

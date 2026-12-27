@@ -25,6 +25,7 @@ export const checksum = (message: string): number => message.replace(/[^a-z]/gi,
 
 export const FILES: VFile[] = [
   { path: '/home/welcome.txt', kind: 'text', content: 'This is your home folder. Documents you write in the Personal Journal appear under /journal.' },
+  { path: '/net/last-broadcast.sig', kind: 'text', show: (s) => has(s, 'ch16'), content: 'Recovered from a chronicle. Duration: 11 seconds. Carrier: none. Ship mark: none.\nTo separate its layers: filter /net/last-broadcast.sig' },
   { path: '/home/pictures/goddess.img', kind: 'image', content: 'minhapi' },
   { path: '/home/pictures/seven-stars.img', kind: 'image', content: 'sevenstars' },
   { path: '/home/pictures/hyperborea.img', kind: 'image', content: 'hyperborea' },

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CHAPTERS } from '../../shared/content/campaign';
 import { APPS, appById, launch } from '../apps/registry';
 import { Icon, Scene } from '../art/Art';
 import { sfx } from '../audio/sound';
@@ -92,7 +93,7 @@ export function Desktop() {
           ))}
         </div>
         <div className="tray">
-          {game.mode === 'campaign' && <button title="Open the Chronicle" onClick={() => launch('chronicle')}>Ch. {Math.min(game.chapter, 13)}</button>}
+          {game.mode === 'campaign' && <button title="Open the Chronicle" onClick={() => launch('chronicle')}>Ch. {Math.min(game.chapter, CHAPTERS.length)}</button>}
           <button title="Commonwealth credits" data-testid="credits" onClick={() => launch('market')}>◈ {game.credits}</button>
           <button title={settings.offline ? 'Offline mode: the real Internet is blocked' : 'Online mode'} data-testid="netmode" onClick={() => setSettings({ offline: !settings.offline })}>{settings.offline ? '○ Offline' : '● Online'}</button>
           <button title={settings.sound ? 'Sound on' : 'Sound off'} aria-label="Toggle sound" onClick={() => setSettings({ sound: !settings.sound })}>{settings.sound ? '🔊' : '🔇'}</button>

@@ -31,8 +31,8 @@ function playThrough(choices: Record<string, string>): GameState {
 }
 
 describe('The Seventh Terminal', () => {
-  it('has the twelve chapters of the brief in order, then Abhirati', () => {
-    expect(CHAPTERS.map((c) => c.title)).toEqual(['Welcome to the Commonwealth', 'The Message from Hyperborea', 'The Seven-Armed Temple', 'The Forgotten Agarthan Network', 'Archives of the Galactic War', 'The Martian Schism', 'The Voice of AION-7', 'The Saturnian Database', 'The Prison of Perception', 'The Mantid Revelation', 'Beyond the False Absolute', 'The Impermanent Commonwealth', 'The Three Gates of Abhirati']);
+  it('has the twelve chapters of the brief in order, then four more', () => {
+    expect(CHAPTERS.map((c) => c.title)).toEqual(['Welcome to the Commonwealth', 'The Message from Hyperborea', 'The Seven-Armed Temple', 'The Forgotten Agarthan Network', 'Archives of the Galactic War', 'The Martian Schism', 'The Voice of AION-7', 'The Saturnian Database', 'The Prison of Perception', 'The Mantid Revelation', 'Beyond the False Absolute', 'The Impermanent Commonwealth', 'The Three Gates of Abhirati', 'The Town Behind the Glass', 'The Smiling Voice', 'The Last Broadcast']);
     const npcs = new Set(NPCS.map((n) => n.id));
     for (const m of [...MAIL, ...CHATS]) expect(npcs.has('from' in m ? m.from : m.npc)).toBe(true);
   });
@@ -59,6 +59,24 @@ describe('The Seventh Terminal', () => {
     s = learn(s, 'solved:planting').state;
     expect(s.chapter).toBe(14);
     expect(s.ending).toBe('open');
+  });
+  it('plays on through the town, the voice and the broadcast', () => {
+    let s = chooseEnding(playThrough({}), 'open').state;
+    const see = (...f: string[]) => { s = learn(s, ...f).state; };
+    const pick = (n: string, c: string) => { s = answer(s, n, c).state; expect(s.answers[n], n).toBe(c); };
+    const term = (cmd: string) => { const r = run(cmd, { state: s, cwd: '/home', journal: [] }); see(...r.facts); return r.out.join('\n'); };
+    see('mail:abhirati', 'visit:logos://abhirati', 'solved:gate-compassion', 'solved:gate-wisdom', 'solved:gate-suchness'); pick('matangi1', 'ask'); see('solved:planting');
+    expect(s.chapter).toBe(14);
+    expect(term('filter /net/last-broadcast.sig')).toBe('filter <file>');
+    see('mail:sealedline'); term('traceroute bellweather'); see('solved:bellweather'); pick('elias1', 'tell');
+    expect(s.chapter).toBe(15);
+    pick('lumen1', 'gates'); pick('lumen2', 'ask');
+    expect(answer(s, 'lumen3', 'leave').state).toBe(s);
+    see('solved:pattern', 'solved:ladder'); pick('lumen3', 'boundary');
+    expect(s.chapter).toBe(16);
+    see('mail:chronicle16'); expect(term('filter /net/last-broadcast.sig')).toContain('WE HEAR YOUR CROWN.');
+    see('solved:broadcast', 'solved:accounts'); pick('deputy1', 'verify'); see('solved:margin');
+    expect(s.chapter).toBe(17);
   });
   it('opens Abhirati for a campaign finished before the chapter existed', () => {
     const old = chooseEnding(playThrough({}), 'open').state;

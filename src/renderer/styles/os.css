@@ -124,6 +124,10 @@ button.contact { display:flex; gap:8px; align-items:center; } button.contact sma
 .skin-abhirati { --s-bg:#081440; --s-head:#f2cf60; --s-banner:linear-gradient(90deg,#16398a,#081440); font-family:"DejaVu Serif", Georgia, serif; }
 .skin-abhirati fieldset { border:1px solid #fff4; margin:10px 0; } .skin-abhirati fieldset button, .skin-abhirati > main > div button { margin:3px; }
 .mirror { font-size:1.2em; text-align:center; border:2px solid #cfe0ff; border-radius:50%; padding:28px; max-width:320px; margin:10px auto; }
+.skin-winter { --s-bg:#eef4fa; --s-ink:#16233a; --s-head:#23406e; --s-link:#1d4f9a; --s-banner:#cfdcf0; font-family:"DejaVu Serif", Georgia, serif; }
+.skin-winter button, .skin-winter input { color:#111; background:#fff; border-color:#0006; }
+.skin-redsand { --s-bg:#1c0a06; --s-head:#ffc890; --s-banner:linear-gradient(90deg,#7a2e16,#1c0a06); }
+.skin-winter button.on, .skin-library button.on { outline:2px solid #0a4a34; }
 .skin-stars { --s-bg:#0c0a2a; --s-head:#cfe4ff; --s-banner:#1c1a5a; }
 .skin-lodge { --s-bg:#1c0e12; --s-head:#e8b0a0; --s-banner:#3c1a22; }
 .skin-archive { --s-bg:#26241c; --s-head:#d8cfa0; --s-banner:#3c3828; font-family:"DejaVu Serif", Georgia, serif; }

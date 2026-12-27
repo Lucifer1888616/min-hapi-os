@@ -7,7 +7,7 @@ export interface GameState {
   version: 1;
   citizen: string;
   mode: Mode;
-  /** Chapter in progress, 1..13; 14 once the three gates are done. The ending is chosen in 12. */
+  /** Chapter in progress; one past the last when all are done. The ending is chosen in 12. */
   chapter: number;
   facts: string[];
   credits: number;

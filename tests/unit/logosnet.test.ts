@@ -24,8 +24,8 @@ describe('addresses', () => {
 });
 
 describe('LogosNet', () => {
-  it('has the sixteen sites of the brief three for the books and one for Abhirati', () => {
-    expect(SITES.map((s) => s.host).sort()).toEqual(['616', 'abhirati', 'agartha', 'archives', 'commons', 'commonwealth', 'forum', 'games', 'hyperborea', 'library', 'mantid', 'market', 'mars', 'minhapi', 'monad', 'news', 'pleiades', 'radio', 'saturn', 'wars']);
+  it('has the sixteen sites of the brief three for the books and four for later chapters', () => {
+    expect(SITES.map((s) => s.host).sort()).toEqual(['616', 'abhirati', 'agartha', 'archives', 'bellweather', 'commons', 'commonwealth', 'discernment', 'forum', 'games', 'hyperborea', 'library', 'listening', 'mantid', 'market', 'mars', 'minhapi', 'monad', 'news', 'pleiades', 'radio', 'saturn', 'wars']);
   });
   it('has no broken links', () => {
     const texts: string[] = [];

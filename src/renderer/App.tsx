@@ -34,7 +34,7 @@ function Boot({ done }: { done: () => void }) {
 }
 
 const MODES: [Mode, string, string][] = [
-  ['campaign', 'Campaign', 'The Seventh Terminal in twelve chapters, then the gates of Abhirati.'],
+  ['campaign', 'Campaign', 'The Seventh Terminal in twelve chapters, then four more beyond it.'],
   ['free', 'Free Desktop', 'Everything open, no missions.'],
   ['sandbox', 'Sandbox', 'Everything unlocked for making your own things.'],
 ];

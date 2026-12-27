@@ -15,11 +15,11 @@ const temple = (x: number, y: number, s: number, fill: string) => (
   </g>
 );
 
-export type SceneName = 'temple' | 'hyperborea' | 'pleiades' | 'grid' | 'agartha' | 'mars' | 'minhapi' | 'cube' | 'abhirati';
+export type SceneName = 'temple' | 'hyperborea' | 'pleiades' | 'grid' | 'agartha' | 'mars' | 'minhapi' | 'cube' | 'abhirati' | 'bellweather' | 'observatory';
 export const SCENES: SceneName[] = ['grid', 'temple', 'hyperborea', 'pleiades', 'agartha', 'mars', 'minhapi'];
 
 export function Scene({ name, className }: { name: string; className?: string }) {
-  const sky = ({ temple: ['#062018', '#1c6a4c'], hyperborea: ['#04101f', '#21506a'], pleiades: ['#060418', '#2a2468'], grid: ['#02100b', '#0a3a28'], agartha: ['#100a04', '#3a2a14'], mars: ['#200806', '#8a3a1c'], minhapi: ['#021810', '#0e5a40'], abhirati: ['#050c2e', '#1d4fa0'], cube: ['#000', '#1a0808'] } as Record<string, string[]>)[name] ?? ['#02100b', '#0a3a28'];
+  const sky = ({ temple: ['#062018', '#1c6a4c'], hyperborea: ['#04101f', '#21506a'], pleiades: ['#060418', '#2a2468'], grid: ['#02100b', '#0a3a28'], agartha: ['#100a04', '#3a2a14'], mars: ['#200806', '#8a3a1c'], minhapi: ['#021810', '#0e5a40'], abhirati: ['#050c2e', '#1d4fa0'], bellweather: ['#1a2440', '#9db4d8'], observatory: ['#180604', '#9a4422'], cube: ['#000', '#1a0808'] } as Record<string, string[]>)[name] ?? ['#02100b', '#0a3a28'];
   const gid = `sky-${name}`;
   return (
     <svg className={className} viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -52,6 +52,18 @@ export function Scene({ name, className }: { name: string; className?: string })
         {[190, 400, 610].map((x, i) => <path key={x} d={`M${x - 55} 390 V${270 - (i === 1 ? 30 : 0)} A55 55 0 0 1 ${x + 55} ${270 - (i === 1 ? 30 : 0)} V390`} fill="none" stroke="#e6b93c" strokeWidth="10" />)}
         <rect y="390" width="800" height="110" fill="#0a2a66" />
         {Array.from({ length: 11 }, (_, i) => <g key={i} transform={`translate(${40 + i * 72} ${430 + (i % 3) * 18})`}><ellipse rx="24" ry="7" fill="#1f7a5a" /><path d="M0 -2 Q-14 -10 -10 -20 Q-4 -12 0 -24 Q4 -12 10 -20 Q14 -10 0 -2Z" fill="#cfe0ff" /></g>)}
+      </>}
+      {name === 'bellweather' && <>
+        <rect y="380" width="800" height="120" fill="#eef4fa" />
+        {[90, 210, 330, 520, 650].map((x, i) => <g key={x}><rect x={x} y={310 - (i % 2) * 20} width="84" height={70 + (i % 2) * 20} fill="#33415c" /><path d={`M${x - 10} ${310 - (i % 2) * 20} L${x + 42} ${265 - (i % 2) * 20} L${x + 94} ${310 - (i % 2) * 20}Z`} fill="#dfe8f4" /><rect x={x + 30} y="340" width="20" height="24" fill="#ffd56a" /></g>)}
+        <rect x="420" y="190" width="60" height="190" fill="#26324a" /><circle cx="450" cy="230" r="22" fill="#fff" /><path d="M450 230 V254 M450 230 V214" stroke="#111" strokeWidth="3" />
+        <path d="M40 60 L400 8 L760 90" stroke="#fff" strokeWidth="2" opacity=".35" fill="none" />
+      </>}
+      {name === 'observatory' && <>
+        <path d="M0 390 Q250 350 500 400 T800 380 V500 H0Z" fill="#6e2a14" />
+        <path d="M280 380 A120 120 0 0 1 520 380Z" fill="#26313c" /><path d="M400 260 L430 200 L520 170" stroke="#e6b93c" strokeWidth="10" fill="none" />
+        {[0, 1, 2].map((i) => <path key={i} d={`M${540 + i * 26} ${150 - i * 16} q30 26 0 62`} stroke="#ffd9a0" strokeWidth="4" fill="none" opacity={0.9 - i * 0.25} />)}
+        <circle cx="130" cy="90" r="9" fill="#7fb4ff" />
       </>}
       {name === 'minhapi' && <>{temple(400, 500, 2.4, '#04201680')}<svg x="220" y="20" width="360" height="480"><MinHapi size={360} /></svg></>}
       {name === 'cube' && <><g transform="translate(400 250)"><path d="M0 -130 L112 -65 L0 0 L-112 -65Z" fill="#1c1c22" stroke="#a01818" /><path d="M-112 -65 L0 0 V130 L-112 65Z" fill="#0c0c10" stroke="#a01818" /><path d="M112 -65 L0 0 V130 L112 65Z" fill="#141418" stroke="#a01818" /></g></>}
